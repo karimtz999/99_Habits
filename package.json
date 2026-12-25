@@ -1,0 +1,15 @@
+{
+  "name": "todo-task-app",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Task Management + Streak — Expo (React Native) app with a Node/Express backend",
+  "scripts": {
+    "install:all": "npm --prefix backend install && npm --prefix mobile install",
+    "backend": "npm --prefix backend start",
+    "mobile": "npm --prefix mobile start",
+    "web": "npm --prefix mobile run web",
+    "reset": "npm --prefix backend run reset",
+    "typecheck": "npm --prefix mobile run typecheck",
+    "doctor": "npm --prefix mobile run doctor"
+  }
+}

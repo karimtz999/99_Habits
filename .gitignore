@@ -1,0 +1,28 @@
+# dependencies
+node_modules/
+
+# Expo
+.expo/
+dist/
+web-build/
+mobile/.expo/
+mobile/.expo-shared/
+mobile/expo-env.d.ts
+*.tsbuildinfo
+
+# local runtime + logs (PID files, logs, screenshots from the live session)
+.run/
+
+# backend data is generated at runtime
+backend/data/db.json
+backend/data/*.tmp
+backend/data/*.log
+
+# env / secrets
+.env
+.env.local
+.env*.local
+
+# OS
+.DS_Store
+Thumbs.db
