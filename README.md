@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="docs/logo.png" width="140" alt="Task Streak logo — flame with 99">
+</p>
+
 # Task Streak — real task planner with a guided sample tour
 
 ![Task Streak UI design — Streak Tracking, Daily Tasks and Monthly Calendar](docs/ui-showcase.jpeg)
@@ -351,6 +355,16 @@ By default Expo builds an `.aab` (for Google Play), which people cannot install 
    ```
    When it finishes, download the `.apk` from the link EAS prints in the terminal (or Expo dashboard → **Builds**).
 
+### Build the APK with GitHub Actions (no Expo login needed)
+
+`.github/workflows/android-apk.yml` builds the same release `.apk` on GitHub's Ubuntu runner (`npm ci` → `expo prebuild --platform android` → `gradlew assembleRelease`) and attaches it to a GitHub Release. Start it from **Actions → Build Android APK → Run workflow** (optionally filling in a backend URL and release tag), or from the CLI:
+
+```powershell
+gh workflow run android-apk.yml -f release_tag=v1.0.0-beta
+```
+
+The workflow bakes in `EXPO_PUBLIC_API_URL` from the `api_url` input, then the repository variable `EXPO_PUBLIC_API_URL` (**Settings → Secrets and variables → Actions → Variables**), and falls back to `http://192.168.1.85:4000` (the dev machine's LAN backend). Release builds are signed with the Android debug keystore, so the APK installs directly on a phone.
+
 ### Put the `.apk` on GitHub Releases
 
 Don't commit the `.apk` into the normal Git history — attach it to a GitHub Release instead (up to 2 GiB per asset, free bandwidth for public repositories).
@@ -368,9 +382,11 @@ Don't commit the `.apk` into the normal Git history — attach it to a GitHub Re
 
 ```
 Todo task app/
+├── .github/workflows/android-apk.yml  GitHub Actions: build the release APK and attach it to a Release
 ├── mobile/                           FRONTEND — Expo SDK 58 + Expo Router (runs in Expo Go)
 │   ├── app.json                      Expo config: name Task Streak, slug task-streak, scheme taskstreak
 │   ├── eas.json                      EAS build profiles (preview → installable .apk)
+│   ├── assets/                       App icon, Android adaptive icon + monochrome icon, splash, favicon (flame 99 logo)
 │   ├── package.json                  expo, expo-router, expo-auth-session, expo-web-browser, async-storage, …
 │   ├── .env.local                    (optional, git-ignored) EXPO_PUBLIC_* overrides
 │   └── src/
@@ -408,6 +424,9 @@ Todo task app/
 │       └── reset.js                  npm run reset
 ├── docs/screenshots/                 PNG screenshots of the running app (listed above)
 ├── docs/ui-showcase.jpeg             UI showcase image shown at the top of this README
+├── docs/logo.png                     Flame + 99 logo shown at the top of this README
+├── Icon/                             Source logo artwork (flame 99, 1024×1024 WebP)
+├── UI/                               Source UI showcase artwork (three-phone design sheet)
 ├── expo-qr.png                       QR for exp://192.168.1.85:8081
 ├── package.json                      root convenience scripts
 ├── .gitignore                        ignores node_modules, .expo, dist, .run, backend/data, env files
