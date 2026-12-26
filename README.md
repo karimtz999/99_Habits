@@ -363,7 +363,7 @@ By default Expo builds an `.aab` (for Google Play), which people cannot install 
 gh workflow run android-apk.yml -f release_tag=v1.0.0-beta
 ```
 
-The workflow bakes in `EXPO_PUBLIC_API_URL` from the `api_url` input, then the repository variable `EXPO_PUBLIC_API_URL` (**Settings → Secrets and variables → Actions → Variables**), and falls back to `http://192.168.1.85:4000` (the dev machine's LAN backend). Release builds are signed with the Android debug keystore, so the APK installs directly on a phone.
+The workflow bakes in `EXPO_PUBLIC_API_URL` from the `api_url` input, then the repository variable `EXPO_PUBLIC_API_URL` (**Settings → Secrets and variables → Actions → Variables**), and falls back to `http://192.168.1.85:4000` (the dev machine's LAN backend). `expo-build-properties` sets `android.usesCleartextTraffic: true` so the release APK can reach that plain-HTTP LAN backend (Android blocks cleartext HTTP by default; use an HTTPS backend URL in production to tighten this). Release builds are signed with the Android debug keystore, so the APK installs directly on a phone. The first successful run published tag **`v1.0.0-beta`** with the attached **`task-streak-beta.apk`** (arm64-v8a + armeabi-v7a, ~51 MB).
 
 ### Put the `.apk` on GitHub Releases
 
@@ -616,7 +616,7 @@ Checked on this machine on **26 Dec 2026** (Windows, Node v25.2.1, system date 2
 
 - **Real Google OAuth against Google servers** — no OAuth client ID exists for this repo yet, so the live popup/consent flow has not been exercised end-to-end; it is implemented via `expo-auth-session` and the backend verification is unit-tested with mocked tokeninfo. Configure it with [Enable real Google sign-in](#enable-real-google-sign-in) and test with your own client ID.
 - **Physical phone / emulator** — none attached to this machine, so the actual scan-QR-and-open in Expo Go on your phone is your step. LAN URLs and the Android bundle were verified from the computer, and the flows were exercised in the 390×844 browser preview.
-- **Public hosting / app-store package** — the backend is not deployed. The links above are LAN development links. `mobile/eas.json` is ready (preview profile → installable `.apk`), but an EAS cloud build was not run from this machine because the EAS CLI is not installed and no Expo account is logged in here; run `eas build -p android --profile preview` as described in [Build the Android APK (EAS)](#build-the-android-apk-eas). Set `EXPO_PUBLIC_API_URL` to a hosted backend before building an APK for people outside your Wi-Fi.
+- **Public hosting / app-store package** — the backend is not deployed. The links above are LAN development links. A standalone beta APK **was** built and attached to GitHub Release `v1.0.0-beta` (`task-streak-beta.apk`) by GitHub Actions (`.github/workflows/android-apk.yml`); `mobile/eas.json` is also ready for `eas build -p android --profile preview`. The APK has `EXPO_PUBLIC_API_URL=http://192.168.1.85:4000` baked in, so it only reaches the backend while the dev machine's backend is running and the phone is on the same Wi-Fi/LAN. Deploy the backend (HTTPS) and rebuild with `EXPO_PUBLIC_API_URL` set to that URL to use the app outside your Wi-Fi. The release is on a private repository, so only people with repository access can download it unless the repository is made public.
 
 ---
 
