@@ -8,7 +8,7 @@
 
 ## Install (Android Beta)
 
-1. Go to [Releases](https://github.com/karimtz999/Todo-App/releases/latest) and download the `.apk` file (also under **Assets** → `app-release.apk` on the release page).
+1. Go to [Releases](https://github.com/karimtz999/99_Habits/releases/latest) and download the **`task-streak-beta.apk`** file under **Assets** on the release page.
 2. Open it on your phone and allow **"Install from unknown sources"** when prompted.
 3. Open the app and start your streak!
 
@@ -374,7 +374,7 @@ Don't commit the `.apk` into the normal Git history — attach it to a GitHub Re
   ```powershell
   gh release create v1.0.0-beta app.apk --title "Task Streak 1.0.0 – Public Beta" --notes "Android beta. Download the APK, allow install from unknown sources, then send feedback from the app or to abdelkarimelfar1@gmail.com."
   ```
-- Share the Releases page: <https://github.com/karimtz999/Todo-App/releases/latest>
+- Share the Releases page: <https://github.com/karimtz999/99_Habits/releases/latest>
 
 ---
 
