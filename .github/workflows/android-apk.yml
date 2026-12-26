@@ -50,7 +50,7 @@ jobs:
         run: |
           SDKMANAGER="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
           yes | "$SDKMANAGER" --licenses > /dev/null 2>&1 || true
-          "$SDKMANAGER" "platforms;android-37" "build-tools;37.0.0" "platform-tools" "ndk;27.1.12297006" "cmake;3.22.1" > /dev/null
+          "$SDKMANAGER" "platforms;android-37.0" "build-tools;37.0.0" "platform-tools" "ndk;27.1.12297006" "cmake;3.22.1" > /dev/null
 
       - name: Build release APK
         working-directory: mobile/android
