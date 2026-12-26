@@ -11,6 +11,7 @@ import {
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { View } from 'react-native';
 
+import { FeedbackSheet } from '@/components/FeedbackSheet';
 import { SignInSheet } from '@/components/SignInSheet';
 import { TutorialModal } from '@/components/TutorialModal';
 import { AppProvider } from '@/context/AppContext';
@@ -38,9 +39,11 @@ function AppShell() {
           >
             <Stack.Screen name="(tabs)" />
           </Stack>
-          {/* Both sheets live above the tabs: the tour asks for sign-in, and the
-              sign-in sheet can be opened from the tour, the banner or Account. */}
+          {/* These sheets live above the tabs: the tour asks for sign-in, the
+              sign-in sheet can be opened from the tour, the banner or Account,
+              and feedback is reachable from the banner, Streak and Account. */}
           <SignInSheet />
+          <FeedbackSheet />
           <TutorialModal />
         </>
       ) : (

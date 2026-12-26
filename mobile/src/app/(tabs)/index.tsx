@@ -19,6 +19,7 @@ import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context'
 
 import { API_BASE_URL, getErrorMessage } from '@/api/client';
 import { AppText } from '@/components/AppText';
+import { BetaBanner } from '@/components/BetaBanner';
 import { DemoBanner } from '@/components/DemoBanner';
 import { GoalCard } from '@/components/GoalCard';
 import { TaskRow } from '@/components/TaskRow';
@@ -156,6 +157,7 @@ export default function TaskManagementScreen() {
           />
         }
       >
+        <BetaBanner style={styles.betaBanner} />
         <DemoBanner style={styles.demoBanner} />
 
         <View style={styles.header}>
@@ -344,6 +346,11 @@ const styles = StyleSheet.create({
   },
   content: {
     paddingTop: 4,
+  },
+  betaBanner: {
+    marginHorizontal: 20,
+    marginTop: 6,
+    marginBottom: 10,
   },
   demoBanner: {
     marginHorizontal: 20,

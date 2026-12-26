@@ -26,6 +26,7 @@ import { todayISO } from '@/utils/date';
 /** AsyncStorage keys (plain localStorage keys on web) — also used by the E2E scripts. */
 export const AUTH_TOKEN_KEY = 'taskstreak.auth-token';
 export const TUTORIAL_SEEN_KEY = 'taskstreak.tutorial-seen';
+export const BETA_BANNER_SEEN_KEY = 'taskstreak.beta-banner-seen';
 
 type SignInResult = { created: boolean; user: AuthUser };
 
@@ -38,6 +39,9 @@ type AuthContextValue = {
   tutorialSeen: boolean;
   completeTutorial: () => Promise<void>;
   replayTutorial: () => Promise<void>;
+  /** True once the one-time beta feedback banner was dismissed or used. */
+  betaBannerSeen: boolean;
+  dismissBetaBanner: () => Promise<void>;
   refreshConfig: () => Promise<AuthConfig | null>;
   signInLocal: (input: { email: string; name?: string }) => Promise<SignInResult>;
   signInWithGoogle: (idToken: string) => Promise<SignInResult>;
@@ -67,6 +71,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const [user, setUser] = useState<AuthUser | null>(null);
   const [config, setConfig] = useState<AuthConfig | null>(null);
   const [tutorialSeen, setTutorialSeen] = useState(false);
+  const [betaBannerSeen, setBetaBannerSeen] = useState(false);
   const mountedRef = useRef(true);
 
   useEffect(() => {
@@ -93,10 +98,12 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     (async () => {
       let storedToken: string | null = null;
       let storedTutorial: string | null = null;
+      let storedBetaBanner: string | null = null;
       try {
-        [storedToken, storedTutorial] = await Promise.all([
+        [storedToken, storedTutorial, storedBetaBanner] = await Promise.all([
           AsyncStorage.getItem(AUTH_TOKEN_KEY),
           AsyncStorage.getItem(TUTORIAL_SEEN_KEY),
+          AsyncStorage.getItem(BETA_BANNER_SEEN_KEY),
         ]);
       } catch {
         // Storage unavailable — behave like a fresh install.
@@ -122,6 +129,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       // session is restored, so `ready` flips right after the token is applied.
       setUser(restoredUser);
       setTutorialSeen(storedTutorial === '1' || restoredUser !== null);
+      setBetaBannerSeen(storedBetaBanner === '1');
       setReady(true);
 
       // Auth config only decides how the sign-in sheet looks; load it in the
@@ -140,6 +148,15 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       await AsyncStorage.setItem(TUTORIAL_SEEN_KEY, '1');
     } catch {
       // The in-memory flag still hides the tour for this session.
+    }
+  }, []);
+
+  const dismissBetaBanner = useCallback(async () => {
+    setBetaBannerSeen(true);
+    try {
+      await AsyncStorage.setItem(BETA_BANNER_SEEN_KEY, '1');
+    } catch {
+      // The in-memory flag still hides the banner for this session.
     }
   }, []);
 
@@ -235,6 +252,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       tutorialSeen,
       completeTutorial,
       replayTutorial,
+      betaBannerSeen,
+      dismissBetaBanner,
       refreshConfig,
       signInLocal,
       signInWithGoogle,
@@ -248,6 +267,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       tutorialSeen,
       completeTutorial,
       replayTutorial,
+      betaBannerSeen,
+      dismissBetaBanner,
       refreshConfig,
       signInLocal,
       signInWithGoogle,

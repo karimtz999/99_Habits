@@ -37,6 +37,10 @@ type AppContextValue = {
   signInVisible: boolean;
   openSignIn: () => void;
   closeSignIn: () => void;
+  /** Global feedback bottom sheet (opened from the beta banner, Streak or Account). */
+  feedbackVisible: boolean;
+  openFeedback: () => void;
+  closeFeedback: () => void;
   showToast: (message: string) => void;
 };
 
@@ -58,6 +62,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
   const [taskDaySummary, setTaskDaySummary] = useState<TaskDaySummary>(null);
   const [streakCurrent, setStreakCurrent] = useState<number | null>(null);
   const [signInVisible, setSignInVisible] = useState(false);
+  const [feedbackVisible, setFeedbackVisible] = useState(false);
   const [toast, setToast] = useState<ToastState>(null);
   const toastTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
@@ -84,6 +89,8 @@ export function AppProvider({ children }: { children: ReactNode }) {
 
   const openSignIn = useCallback(() => setSignInVisible(true), []);
   const closeSignIn = useCallback(() => setSignInVisible(false), []);
+  const openFeedback = useCallback(() => setFeedbackVisible(true), []);
+  const closeFeedback = useCallback(() => setFeedbackVisible(false), []);
 
   const value = useMemo<AppContextValue>(
     () => ({
@@ -98,6 +105,9 @@ export function AppProvider({ children }: { children: ReactNode }) {
       signInVisible,
       openSignIn,
       closeSignIn,
+      feedbackVisible,
+      openFeedback,
+      closeFeedback,
       showToast,
     }),
     [
@@ -108,8 +118,11 @@ export function AppProvider({ children }: { children: ReactNode }) {
       taskDaySummary,
       streakCurrent,
       signInVisible,
+      feedbackVisible,
       openSignIn,
       closeSignIn,
+      openFeedback,
+      closeFeedback,
       showToast,
     ],
   );

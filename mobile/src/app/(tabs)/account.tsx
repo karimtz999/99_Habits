@@ -18,7 +18,9 @@ import {
   getErrorMessage,
 } from '@/api/client';
 import { AppText } from '@/components/AppText';
+import { BetaBanner } from '@/components/BetaBanner';
 import { ConfirmDialog } from '@/components/ConfirmDialog';
+import { FEEDBACK_EMAIL } from '@/constants/feedback';
 import { useApp } from '@/context/AppContext';
 import { useAuth } from '@/context/AuthContext';
 import { colors, softShadow } from '@/theme';
@@ -37,7 +39,7 @@ type LoadMode = 'initial' | 'refresh' | 'silent';
 export default function AccountScreen() {
   const insets = useSafeAreaInsets();
   const router = useRouter();
-  const { openSignIn, showToast, dataVersion, bumpDataVersion } = useApp();
+  const { openSignIn, openFeedback, showToast, dataVersion, bumpDataVersion } = useApp();
   const { user, config, signOut, resetAccount, replayTutorial, refreshConfig } = useAuth();
 
   const [overview, setOverview] = useState<AccountOverview | null>(null);
@@ -166,6 +168,11 @@ export default function AccountScreen() {
     openSignIn();
   }, [openSignIn, refreshConfig]);
 
+  const handleOpenFeedback = useCallback(() => {
+    hapticSelect();
+    openFeedback();
+  }, [openFeedback]);
+
   const stats = overview?.stats;
   const displayName = user?.name?.trim() || 'Friend';
   const initials =
@@ -200,14 +207,32 @@ export default function AccountScreen() {
           />
         }
       >
-        <View style={styles.header}>
-          <AppText weight="semibold" style={styles.eyebrow}>
-            your space
-          </AppText>
-          <AppText weight="semibold" style={styles.title} allowFontScaling={false}>
-            account
-          </AppText>
+        <View style={styles.headerRow}>
+          <View style={styles.header}>
+            <AppText weight="semibold" style={styles.eyebrow}>
+              your space
+            </AppText>
+            <AppText weight="semibold" style={styles.title} allowFontScaling={false}>
+              account
+            </AppText>
+          </View>
+
+          <Pressable
+            accessibilityRole="button"
+            accessibilityLabel="Report a bug or send feedback"
+            hitSlop={6}
+            onPress={handleOpenFeedback}
+            style={({ pressed }) => [styles.headerFeedback, pressed && styles.pressed]}
+            testID="account-header-feedback"
+          >
+            <Ionicons name="chatbubble-ellipses-outline" size={15} color={colors.green} />
+            <AppText weight="semibold" style={styles.headerFeedbackText}>
+              Feedback
+            </AppText>
+          </Pressable>
         </View>
+
+        <BetaBanner style={styles.betaBanner} />
 
         {!user ? (
           <>
@@ -307,6 +332,8 @@ export default function AccountScreen() {
                     : 'Quick sign-in is on: enter the Google email you want to use. Add GOOGLE_CLIENT_ID on the server to switch to the full Google popup.'}
               </AppText>
             </View>
+
+            <FeedbackCard onOpen={handleOpenFeedback} />
           </>
         ) : (
           <>
@@ -470,6 +497,8 @@ export default function AccountScreen() {
               )}
             </View>
 
+            <FeedbackCard onOpen={handleOpenFeedback} />
+
             <View style={styles.dangerCard}>
               <AppText weight="semibold" style={styles.cardLabel}>
                 start over
@@ -556,6 +585,59 @@ export default function AccountScreen() {
   );
 }
 
+/**
+ * Account feedback card: shows the developer's Gmail address and opens the
+ * feedback sheet, which hands the message straight to Gmail.
+ */
+function FeedbackCard({ onOpen }: { onOpen: () => void }) {
+  return (
+    <View style={styles.feedbackCard} testID="account-feedback-card">
+      <View style={styles.feedbackTop}>
+        <View style={styles.feedbackIcon}>
+          <Ionicons name="chatbubble-ellipses-outline" size={19} color={colors.green} />
+        </View>
+        <View style={styles.feedbackCopy}>
+          <AppText weight="semibold" style={styles.cardLabel}>
+            feedback
+          </AppText>
+          <AppText weight="semibold" style={styles.feedbackTitle}>
+            Report a bug / Send feedback
+          </AppText>
+        </View>
+      </View>
+
+      <AppText style={styles.feedbackBody}>
+        Found a bug, or have an idea to make Task Streak better? Send it straight to my Gmail inbox —
+        I read every message.
+      </AppText>
+
+      <View
+        style={styles.feedbackMail}
+        accessible
+        accessibilityLabel={`Feedback email: ${FEEDBACK_EMAIL}`}
+      >
+        <Ionicons name="mail-outline" size={17} color={colors.green} />
+        <AppText weight="semibold" selectable style={styles.feedbackEmail}>
+          {FEEDBACK_EMAIL}
+        </AppText>
+      </View>
+
+      <Pressable
+        accessibilityRole="button"
+        accessibilityLabel="Report a bug or send feedback by Gmail"
+        onPress={onOpen}
+        style={({ pressed }) => [styles.feedbackButton, pressed && styles.primaryPressed]}
+        testID="account-feedback-card-button"
+      >
+        <Ionicons name="paper-plane-outline" size={17} color="#FFFFFF" />
+        <AppText weight="semibold" style={styles.feedbackButtonText}>
+          Send feedback by Gmail
+        </AppText>
+      </Pressable>
+    </View>
+  );
+}
+
 function StatBox({ label, value }: { label: string; value: number }) {
   return (
     <View style={styles.statBox}>
@@ -581,9 +663,35 @@ const styles = StyleSheet.create({
     paddingHorizontal: 20,
     paddingTop: 14,
   },
+  headerRow: {
+    flexDirection: 'row',
+    alignItems: 'flex-end',
+    justifyContent: 'space-between',
+    gap: 12,
+    marginBottom: 14,
+  },
   header: {
+    flex: 1,
     paddingHorizontal: 4,
-    marginBottom: 16,
+  },
+  headerFeedback: {
+    height: 38,
+    paddingHorizontal: 13,
+    borderRadius: 14,
+    backgroundColor: colors.surface,
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: 6,
+    marginBottom: 5,
+    ...softShadow,
+  },
+  headerFeedbackText: {
+    fontSize: 12.5,
+    color: colors.green,
+  },
+  betaBanner: {
+    marginBottom: 14,
   },
   eyebrow: {
     fontSize: 12.5,
@@ -970,6 +1078,76 @@ const styles = StyleSheet.create({
   stopText: {
     fontSize: 12.5,
     color: colors.danger,
+  },
+  feedbackCard: {
+    backgroundColor: colors.surface,
+    borderRadius: 26,
+    paddingHorizontal: 20,
+    paddingTop: 18,
+    paddingBottom: 18,
+    marginTop: 14,
+    ...softShadow,
+  },
+  feedbackTop: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 11,
+  },
+  feedbackIcon: {
+    width: 40,
+    height: 40,
+    borderRadius: 20,
+    backgroundColor: '#DDF2E8',
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  feedbackCopy: {
+    flex: 1,
+    minWidth: 0,
+  },
+  feedbackTitle: {
+    fontSize: 16.5,
+    lineHeight: 22,
+    letterSpacing: -0.25,
+    color: colors.ink,
+    marginTop: 2,
+  },
+  feedbackBody: {
+    fontSize: 13.5,
+    lineHeight: 20,
+    color: '#65656C',
+    marginTop: 11,
+  },
+  feedbackMail: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 8,
+    backgroundColor: '#DDF2E8',
+    borderRadius: 14,
+    paddingHorizontal: 12,
+    paddingVertical: 10,
+    marginTop: 12,
+  },
+  feedbackEmail: {
+    flex: 1,
+    fontSize: 13.5,
+    lineHeight: 18,
+    color: '#0B5A43',
+  },
+  feedbackButton: {
+    height: 50,
+    borderRadius: 16,
+    backgroundColor: colors.ink,
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: 8,
+    marginTop: 12,
+  },
+  feedbackButtonText: {
+    fontSize: 14.5,
+    color: '#FFFFFF',
+    letterSpacing: -0.1,
   },
   dangerCard: {
     backgroundColor: colors.surface,

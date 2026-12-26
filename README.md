@@ -1,11 +1,28 @@
 # Task Streak — real task planner with a guided sample tour
 
+![Task Streak UI design — Streak Tracking, Daily Tasks and Monthly Calendar](docs/ui-showcase.jpeg)
+
+## Install (Android Beta)
+
+1. Go to [Releases](https://github.com/karimtz999/Todo-App/releases/latest) and download the `.apk` file (also under **Assets** → `app-release.apk` on the release page).
+2. Open it on your phone and allow **"Install from unknown sources"** when prompted.
+3. Open the app and start your streak!
+
+> The beta APK is built from `mobile/` with `eas build -p android --profile preview` (see [Build the Android APK (EAS)](#build-the-android-apk-eas)). A standalone build is not on the dev Wi-Fi, so it needs `EXPO_PUBLIC_API_URL` pointing at a reachable backend at build time.
+
+## Send Feedback & Report Bugs
+
+Found a bug or have an idea? Use the **Feedback** section right inside the app — the **Feedback** pill on the Account header, the **Report a bug / Send feedback** card on the Account tab, the **Feedback** pill / **Report a bug / Send feedback** button on the Streak screen, or the one-time **"You're on the beta!"** banner on first launch — or email **[abdelkarimelfar1@gmail.com](mailto:abdelkarimelfar1@gmail.com?subject=Task%20Streak%20beta%20feedback)** directly.
+
+Every in-app feedback message is addressed straight to **`abdelkarimelfar1@gmail.com`**: the sheet opens Gmail (or the default mail app on Android/iOS, Gmail compose on web) with the subject and your message already filled in. Press **send** there and it lands in that Gmail inbox.
+
 A full-stack mobile app you can actually use for your own days:
 
 - **Guided sample tour first.** The 10 tasks, 50 tracked days and 35-day streak are tutorial data kept in their own sandbox — poke around freely, nothing there touches a real account.
 - **Then it is yours — starting from zero.** Sign in with Google (after the tour, from the sample banner, or from the Account tab) and you get a private account with **0 tasks, 0 completed days, 0-day streak and 0 repeating plans**. The tutorial stays available to replay anytime.
 - **Reset to zero whenever you want.** One button on the Account tab deletes all of *your* tasks, history and repeating plans while keeping your account and sign-in.
 - **Repeating tasks that fit real life.** In **New tasks** choose **just once**, **every day**, **every week**, **every month** or **every year**. A daily habit lands every day, a weekly review every week on its start weekday, rent every month on its day (clamped in shorter months) and renewals every year (Feb 29 → Feb 28 in non-leap years). Every day's copy is checked off independently, and repeating plans can be stopped from Account.
+- **Feedback that reaches your inbox.** A Feedback pill on Account and Streak, a "Report a bug / Send feedback" card on Account, and a one-time beta banner open a composer that hands the message straight to Gmail addressed to `abdelkarimelfar1@gmail.com`.
 - **Five light, editorial tabs:** **Task management**, **New tasks**, **Calendar**, **Streak** and **Account** — Expo SDK 58 / React Native frontend, Node.js + Express 5 backend with a JSON-file database.
 
 > ### Open it on your phone now
@@ -50,6 +67,17 @@ All pictures below were captured from the real app (web preview at 390 × 844, z
 <td align="center" width="33%"><img src="docs/screenshots/focus-timer.png" width="240" alt="Focus timer sheet running on a sample task"><br><b>Focus timer</b><br><sub>Dark countdown sheet with pause and complete.</sub></td>
 <td align="center" width="33%"><img src="docs/screenshots/streak-help.png" width="240" alt="Streak rules help sheet"><br><b>Streak rules</b><br><sub>Help sheet explaining green, orange, red and rest days.</sub></td>
 <td align="center" width="33%"><img src="docs/screenshots/account-demo.png" width="240" alt="Signed-out Account tab"><br><b>Account before sign-in</b><br><sub>Sample-tour card: sign in with Google, replay the tutorial, see account perks.</sub></td>
+</tr>
+</table>
+
+### Beta banner and in-app feedback (sent to `abdelkarimelfar1@gmail.com`)
+
+<table>
+<tr>
+<td align="center" width="25%"><img src="docs/screenshots/beta-banner.png" width="210" alt="One-time beta banner on first launch"><br><b>One-time beta banner</b><br><sub>“You're on the beta! Tap Feedback anytime to report a bug or share an idea.” Shown once after the tour.</sub></td>
+<td align="center" width="25%"><img src="docs/screenshots/feedback-sheet.png" width="210" alt="Feedback bottom sheet addressed to abdelkarimelfar1@gmail.com"><br><b>Feedback sheet</b><br><sub>Bug / idea / other, optional message, and the Gmail address shown up front.</sub></td>
+<td align="center" width="25%"><img src="docs/screenshots/streak-feedback.png" width="210" alt="Streak screen with Feedback pill and button"><br><b>Streak screen</b><br><sub>Feedback pill in the header, plus a Report a bug / Send feedback button below the calendar.</sub></td>
+<td align="center" width="25%"><img src="docs/screenshots/feedback-account-card.png" width="210" alt="Account feedback card with the Gmail address"><br><b>Account feedback card</b><br><sub>Shows <b>abdelkarimelfar1@gmail.com</b> and opens the sheet with one tap.</sub></td>
 </tr>
 </table>
 
@@ -126,6 +154,7 @@ Choose a repeat in **New tasks → repeat?**:
 - **Calendar:** full month grid (Sunday-first), done/open dots, month arrows, **today** pill, selected-day summary and **add a task** (prefills that date in New tasks) / **view task(s)**.
 - **Streak:** week strip with hand-drawn SVG flame for a fully done day, orange `!` for a partial day (or today while still open), red `×` for a past day with nothing done, dashed circles for rest/future days; big flame hero with the streak count; month calendar dots; selected-day strip; **personal best**; help sheet explaining the rules.
 - **Streak rules:** a day with ≥1 completed task counts (green or orange); a past day with planned tasks and 0 done breaks it; a day with nothing planned is a rest day and is skipped; today only starts counting once at least one task is done (otherwise the streak is measured up to yesterday and today stays orange, never red). `bestStreak` is the longest counting run. The streak is never stored — it is recomputed from tasks on every request.
+- **Feedback (beta):** every feedback entry point (`Feedback` pills in the Streak and Account headers, the Account feedback card, the bottom Streak button, and the one-time dark **"You're on the beta! Tap Feedback anytime to report a bug or share an idea."** banner after the tour) opens a bottom sheet with a bug / idea / other picker, an optional message box and the address `abdelkarimelfar1@gmail.com` shown up front. Tapping **open Gmail & send** launches `mailto:abdelkarimelfar1@gmail.com?subject=…&body=…` on Android/iOS (Gmail or the default mail app) and Gmail compose in a new tab on web; the tester's message, app version, platform and account email are prefilled. The app never sends silently — the tester presses send in Gmail. The beta banner is stored in AsyncStorage (`taskstreak.beta-banner-seen`) so it appears once per device and disappears for good after Feedback is opened or the × is tapped.
 - **Bottom navigation:** floating dark bar, horizontally scrollable, five tabs with live subtitles (e.g. `10 tasks today`, `no tasks yet · sign in`, `sample tour · sign in`, `sara's plan`, `35 days streak`).
 
 ---
@@ -286,6 +315,53 @@ The sign-in sheet now shows **Continue with Google**; tapping it opens Google's 
 - **Expo Go on the phone:** Google OAuth redirects in Expo Go are restricted, so the quick-start email form remains the practical path there (when local sign-in is enabled, the sheet also offers **Use local quick sign-in instead**). For verified Google sign-in on a phone, use a **development/production build** (`npx expo run:android` / `npx expo run:ios` or EAS Build) with the Android client (package `com.taskstreak.app` + your signing SHA-1) and/or iOS client (bundle ID `com.taskstreak.app`) added in Google Cloud Console and their IDs in `mobile/.env.local`. Expo Go cannot load custom native OAuth redirect schemes.
 - **Before exposing a backend publicly:** turn off local quick sign-in, use HTTPS, keep `GOOGLE_CLIENT_ID` restricted to your origins, and consider replacing the JSON file/AsyncStorage session with a real database and secure storage. The current storage is ideal for a self-hosted personal planner, not for a public multi-tenant service.
 
+## Build the Android APK (EAS)
+
+By default Expo builds an `.aab` (for Google Play), which people cannot install directly on their phones. `mobile/eas.json` adds a `preview` profile that builds an installable **`.apk`** instead:
+
+```json
+{
+  "build": {
+    "preview": {
+      "distribution": "internal",
+      "android": {
+        "buildType": "apk"
+      }
+    }
+  }
+}
+```
+
+1. Install the EAS CLI and log in once (a free Expo account is enough):
+   ```powershell
+   npm install -g eas-cli
+   cd mobile
+   eas login
+   eas init        # links the project and writes extra.eas.projectId into app.json
+   ```
+2. Point the build at a backend the phone can reach. A standalone APK has no Expo dev server to discover your computer's LAN IP, so without `EXPO_PUBLIC_API_URL` it falls back to `http://10.0.2.2:4000` (emulator only):
+   ```powershell
+   $env:EXPO_PUBLIC_API_URL = "https://your-deployed-backend.example.com"
+   # Optional, for real Google sign-in in the build:
+   # $env:EXPO_PUBLIC_GOOGLE_WEB_CLIENT_ID = "1234567890-abc123.apps.googleusercontent.com"
+   ```
+3. Build the APK:
+   ```powershell
+   eas build -p android --profile preview
+   ```
+   When it finishes, download the `.apk` from the link EAS prints in the terminal (or Expo dashboard → **Builds**).
+
+### Put the `.apk` on GitHub Releases
+
+Don't commit the `.apk` into the normal Git history — attach it to a GitHub Release instead (up to 2 GiB per asset, free bandwidth for public repositories).
+
+- **In the browser:** open the repository → **Releases** → **Draft a new release**, create the tag `v1.0.0-beta` and a title such as `Task Streak 1.0.0 – Public Beta`, drag the `.apk` into the assets box, add a short note about installing and where to send feedback, then **Publish release**.
+- **With the GitHub CLI** (handy when the browser upload fails for files over 25 MB):
+  ```powershell
+  gh release create v1.0.0-beta app.apk --title "Task Streak 1.0.0 – Public Beta" --notes "Android beta. Download the APK, allow install from unknown sources, then send feedback from the app or to abdelkarimelfar1@gmail.com."
+  ```
+- Share the Releases page: <https://github.com/karimtz999/Todo-App/releases/latest>
+
 ---
 
 ## Project structure
@@ -294,11 +370,12 @@ The sign-in sheet now shows **Continue with Google**; tapping it opens Google's 
 Todo task app/
 ├── mobile/                           FRONTEND — Expo SDK 58 + Expo Router (runs in Expo Go)
 │   ├── app.json                      Expo config: name Task Streak, slug task-streak, scheme taskstreak
+│   ├── eas.json                      EAS build profiles (preview → installable .apk)
 │   ├── package.json                  expo, expo-router, expo-auth-session, expo-web-browser, async-storage, …
 │   ├── .env.local                    (optional, git-ignored) EXPO_PUBLIC_* overrides
 │   └── src/
 │       ├── app/
-│       │   ├── _layout.tsx           Fonts, StatusBar, Stack; waits for auth restore, mounts SignInSheet + TutorialModal
+│       │   ├── _layout.tsx           Fonts, StatusBar, Stack; waits for auth restore, mounts SignInSheet + FeedbackSheet + TutorialModal
 │       │   └── (tabs)/
 │       │       ├── _layout.tsx       Custom <Tabs> + floating BottomNav
 │       │       ├── index.tsx         Task management (banner, week strip, goal card, tasks, focus timer)
@@ -307,10 +384,12 @@ Todo task app/
 │       │       ├── streak.tsx        Streak hero, week strip, month grid, help sheet
 │       │       └── account.tsx       Account: signed-out tour card / profile, stats, repeating plans, reset, sign out
 │       ├── api/client.ts             API base-URL resolution, bearer token, typed fetch helpers for every route
-│       ├── components/               TutorialModal, SignInSheet, DemoBanner, ConfirmDialog, BottomNav, TaskRow,
-│       │                             GoalCard, TimerSheet, Flame, StreakHelpSheet, TaskSkeleton, AppText
-│       ├── context/AuthContext.tsx   Session restore, tutorial flag, sign-in/out, reset, replay tutorial
-│       ├── context/AppContext.tsx    Shared selected date, refresh counter, streak count, toasts, sign-in sheet
+│       ├── components/               TutorialModal, SignInSheet, FeedbackSheet, FeedbackButton, BetaBanner, DemoBanner,
+│       │                             ConfirmDialog, BottomNav, TaskRow, GoalCard, TimerSheet, Flame, StreakHelpSheet,
+│       │                             TaskSkeleton, AppText
+│       ├── constants/feedback.ts     FEEDBACK_EMAIL (abdelkarimelfar1@gmail.com), mailto + Gmail compose builders
+│       ├── context/AuthContext.tsx   Session restore, tutorial + beta-banner flags, sign-in/out, reset, replay tutorial
+│       ├── context/AppContext.tsx    Shared selected date, refresh counter, streak count, toasts, sign-in + feedback sheets
 │       ├── hooks/useTasks.ts         Task loading, refresh, optimistic completion
 │       ├── utils/recurrence.ts       Repeat options, labels, human descriptions
 │       ├── utils/date.ts             Local YYYY-MM-DD helpers, week strip, month grids
@@ -328,6 +407,7 @@ Todo task app/
 │       ├── dates.js                  safe YYYY-MM-DD helpers
 │       └── reset.js                  npm run reset
 ├── docs/screenshots/                 PNG screenshots of the running app (listed above)
+├── docs/ui-showcase.jpeg             UI showcase image shown at the top of this README
 ├── expo-qr.png                       QR for exp://192.168.1.85:8081
 ├── package.json                      root convenience scripts
 ├── .gitignore                        ignores node_modules, .expo, dist, .run, backend/data, env files
@@ -488,7 +568,7 @@ Invoke-RestMethod -Method Post http://localhost:4000/api/auth/logout -Headers $h
 | `NODE_ENV` | backend | unset | `production` disables `POST /api/dev/reset` and local quick sign-in by default |
 | `DEMO_SEED` | backend | enabled | `false` starts with an empty tutorial record |
 | `LOG_REQUESTS` | backend | enabled | `false` silences per-request logs |
-| `EXPO_PUBLIC_API_URL` | mobile | unset | Full backend URL override (tunnel/deployed API) |
+| `EXPO_PUBLIC_API_URL` | mobile | unset | Full backend URL override (tunnel, deployed API, or an `.apk` build — required for standalone builds) |
 | `EXPO_PUBLIC_API_PORT` | mobile | `4000` | Backend port when auto-detecting the LAN host |
 | `EXPO_PUBLIC_GOOGLE_WEB_CLIENT_ID` / `EXPO_PUBLIC_GOOGLE_CLIENT_ID` | mobile | unset | Web OAuth client ID (falls back to the server's `googleClientId`) |
 | `EXPO_PUBLIC_GOOGLE_IOS_CLIENT_ID` / `EXPO_PUBLIC_GOOGLE_ANDROID_CLIENT_ID` | mobile | unset | Platform OAuth client IDs for development/production builds |
@@ -508,7 +588,8 @@ Checked on this machine on **26 Dec 2026** (Windows, Node v25.2.1, system date 2
   - **Accounts / tutorial / repeating tasks — 72/72 checks passed:** first launch shows the 5-slide tour over sample data; slides, back/next, sign-in from the last slide, invalid-email error, Google-email quick sign-in → welcome toast → empty account (0 tasks, 0 streak, empty Calendar/Streak, zero Account stats, no sample banner, token + tutorial flag stored); repeat chips + explanations; daily and monthly tasks saved and shown with pills; focus timer completes the daily copy → 1/2, 50%, 1-day streak, 1 repeating plan done; reload keeps session + data; reset dialog cancel keeps data; confirm reset → zero stats/tasks/streak/plans with session still valid; one-off task after reset; sign out → sample data returns, token cleared, tour not shown again; replay tour, skip, close sign-in; sign in again with the same email → same account (`created: false`, same id) with “Remember me” still there.
   - **Task / timer / new-task / calendar regression — 23/23 checks passed:** complete from timer → 8/10, 80% → backend persisted → un-complete → 7/10; empty future day; Calendar opens on current month; next month keeps day-of-month; **today** pill; select tomorrow; add-from-Calendar prefills tomorrow; custom 75-min duration layout; new task persisted with duration 75, important, pending; appears on the chosen day.
   - **Streak regression — 32/32 checks passed:** 35-day hero; week strip statuses (partly done Monday, flames Tue–Fri, orange `!` today, dashed Sunday); month grid done/partial/today/upcoming labels for the current date; help sheet; select another day and future day; previous month with before-tracking/missed/partial/done labels; next month; down-arrow and selected-day strip navigate to the right day (3/5, 60%); finishing all 10 today → green flame, 10/10, 100%, still 35 days; un-completing all 10 → 0/10, orange `!` not red, streak counted to yesterday (34), best 34; reset restores 35/35 and 7/10.
-- **Screenshots** in `docs/screenshots/` were all regenerated from the running app on 26 Dec 2026 (including the new tour, sign-in, empty account, daily-repeat form, repeating task list, account and reset-confirm pictures).
+  - **Feedback & beta banner — 12/12 checks passed** (Microsoft Edge headless, 390×844, real backend, zero console errors): first launch after **skip** shows the dark **“You're on the beta! Tap Feedback anytime to report a bug or share an idea.”** banner on Task management; its **Feedback** button opens the sheet showing **`abdelkarimelfar1@gmail.com`**; picking **idea**, typing a message and tapping **open Gmail & send** calls `window.open` with `https://mail.google.com/mail/?view=cm&fs=1&to=abdelkarimelfar1%40gmail.com&su=%5BTask%20Streak%20beta%5D%20Idea&body=…` (message + app version + platform prefilled); toast “Opening Gmail — press send to deliver your feedback”; the banner disappears and stays gone after reload (`taskstreak.beta-banner-seen`); **Feedback** pill in the Streak header and **Report a bug / Send feedback** button at the bottom of Streak; **Feedback** pill in the Account header and the Account feedback card with the Gmail address; the sheet closes from its × — also verified the native `mailto:abdelkarimelfar1@gmail.com?subject=…&body=…` builder used on Android/iOS.
+- **Screenshots** in `docs/screenshots/` were all regenerated from the running app on 26 Dec 2026 (including the new tour, sign-in, empty account, daily-repeat form, repeating task list, account and reset-confirm pictures), and `beta-banner.png`, `feedback-sheet.png`, `streak-feedback.png`, `feedback-account-card.png` were added for the feedback UI.
 - **QR** `expo-qr.png` decodes to `exp://192.168.1.85:8081`.
 - **Live state left clean:** tutorial record for 2026-12-26 (10 tasks today, 7 done, 70%; 206 tasks total; 35-day streak), **0 user accounts / 0 sessions**.
 
@@ -516,7 +597,7 @@ Checked on this machine on **26 Dec 2026** (Windows, Node v25.2.1, system date 2
 
 - **Real Google OAuth against Google servers** — no OAuth client ID exists for this repo yet, so the live popup/consent flow has not been exercised end-to-end; it is implemented via `expo-auth-session` and the backend verification is unit-tested with mocked tokeninfo. Configure it with [Enable real Google sign-in](#enable-real-google-sign-in) and test with your own client ID.
 - **Physical phone / emulator** — none attached to this machine, so the actual scan-QR-and-open in Expo Go on your phone is your step. LAN URLs and the Android bundle were verified from the computer, and the flows were exercised in the 390×844 browser preview.
-- **Public hosting / app-store package** — not deployed. The links above are LAN development links; a store/APK build needs your Expo/EAS account (and Google OAuth IDs for real sign-in).
+- **Public hosting / app-store package** — the backend is not deployed. The links above are LAN development links. `mobile/eas.json` is ready (preview profile → installable `.apk`), but an EAS cloud build was not run from this machine because the EAS CLI is not installed and no Expo account is logged in here; run `eas build -p android --profile preview` as described in [Build the Android APK (EAS)](#build-the-android-apk-eas). Set `EXPO_PUBLIC_API_URL` to a hosted backend before building an APK for people outside your Wi-Fi.
 
 ---
 

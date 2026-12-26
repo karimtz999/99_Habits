@@ -18,7 +18,8 @@
         "monochromeImage": "./assets/android-icon-monochrome.png"
       },
       "predictiveBackGestureEnabled": false,
-      "package": "com.taskstreak.app"
+      "package": "com.taskstreak.app",
+      "versionCode": 1
     },
     "web": {
       "favicon": "./assets/favicon.png"

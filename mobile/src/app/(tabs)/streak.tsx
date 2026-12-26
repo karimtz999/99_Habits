@@ -14,7 +14,9 @@ import Svg, { Circle } from 'react-native-svg';
 
 import { fetchStreak, getErrorMessage } from '@/api/client';
 import { AppText } from '@/components/AppText';
+import { BetaBanner } from '@/components/BetaBanner';
 import { DemoBanner } from '@/components/DemoBanner';
+import { FeedbackButton } from '@/components/FeedbackButton';
 import { Flame, StreakFlame } from '@/components/Flame';
 import { StreakHelpSheet } from '@/components/StreakHelpSheet';
 import {
@@ -164,7 +166,7 @@ function WeekBadge({ iso, label, today, day }: WeekBadgeProps) {
 export default function StreakScreen() {
   const insets = useSafeAreaInsets();
   const router = useRouter();
-  const { selectedDate, setSelectedDate, dataVersion, setStreakCurrent } = useApp();
+  const { selectedDate, setSelectedDate, dataVersion, setStreakCurrent, openFeedback } = useApp();
 
   const [summary, setSummary] = useState<StreakSummary | null>(null);
   const [cursor, setCursor] = useState<Cursor>(() => {
@@ -319,23 +321,43 @@ export default function StreakScreen() {
             <Ionicons name="arrow-down" size={26} color={STREAK_COLORS.ink} />
           </Pressable>
 
-          <Pressable
-            accessibilityRole="button"
-            accessibilityLabel="How streaks work"
-            hitSlop={8}
-            onPress={openHelp}
-            style={({ pressed }) => [styles.helpButton, pressed && styles.pressed]}
-          >
-            <AppText weight="semibold" style={styles.helpGlyph} allowFontScaling={false}>
-              ?
-            </AppText>
-          </Pressable>
+          <View style={styles.headerActions}>
+            <Pressable
+              accessibilityRole="button"
+              accessibilityLabel="Report a bug or send feedback"
+              hitSlop={6}
+              onPress={() => {
+                hapticSelect();
+                openFeedback();
+              }}
+              style={({ pressed }) => [styles.headerFeedback, pressed && styles.pressed]}
+              testID="streak-feedback-button"
+            >
+              <Ionicons name="chatbubble-ellipses-outline" size={14} color={STREAK_COLORS.ink} />
+              <AppText weight="semibold" style={styles.headerFeedbackText}>
+                Feedback
+              </AppText>
+            </Pressable>
+
+            <Pressable
+              accessibilityRole="button"
+              accessibilityLabel="How streaks work"
+              hitSlop={8}
+              onPress={openHelp}
+              style={({ pressed }) => [styles.helpButton, pressed && styles.pressed]}
+            >
+              <AppText weight="semibold" style={styles.helpGlyph} allowFontScaling={false}>
+                ?
+              </AppText>
+            </Pressable>
+          </View>
         </View>
 
         <AppText weight="bold" style={styles.title} allowFontScaling={false}>
           Streak
         </AppText>
 
+        <BetaBanner style={styles.betaBanner} />
         <DemoBanner style={styles.demoBanner} />
 
         {!summary && loading ? (
@@ -545,6 +567,8 @@ export default function StreakScreen() {
             </AppText>
           </>
         ) : null}
+
+        <FeedbackButton style={styles.feedbackButton} />
       </ScrollView>
 
       <StreakHelpSheet visible={helpVisible} onClose={() => setHelpVisible(false)} />
@@ -576,6 +600,26 @@ const styles = StyleSheet.create({
     alignItems: 'flex-start',
     justifyContent: 'center',
   },
+  headerActions: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 8,
+  },
+  headerFeedback: {
+    height: 34,
+    paddingHorizontal: 12,
+    borderRadius: 17,
+    backgroundColor: '#FFFFFF',
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: 5,
+    ...softShadow,
+  },
+  headerFeedbackText: {
+    fontSize: 12.5,
+    color: STREAK_COLORS.ink,
+  },
   helpButton: {
     width: 34,
     height: 34,
@@ -598,8 +642,14 @@ const styles = StyleSheet.create({
     marginBottom: 16,
     paddingHorizontal: 2,
   },
+  betaBanner: {
+    marginBottom: 12,
+  },
   demoBanner: {
     marginBottom: 14,
+  },
+  feedbackButton: {
+    marginTop: 18,
   },
   loadingBox: {
     paddingVertical: 90,
