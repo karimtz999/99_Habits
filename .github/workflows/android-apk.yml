@@ -79,7 +79,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
           TAG: ${{ inputs.release_tag || github.ref_name }}
-          API_URL: ${{ env.EXPO_PUBLIC_API_URL }}
+          API_URL: ${{ inputs.api_url || vars.EXPO_PUBLIC_API_URL || 'http://192.168.1.85:4000' }}
         run: |
           if ! gh release view "$TAG" > /dev/null 2>&1; then
             gh release create "$TAG" --title "Task Streak $TAG – Public Beta" --notes "Android beta APK for Task Streak. Download the APK below, open it on your phone and allow \"Install from unknown sources\" when prompted. Send feedback from the app (Account or Streak tab) or by email to abdelkarimelfar1@gmail.com. Backend baked into this build: ${API_URL} (set EXPO_PUBLIC_API_URL when rebuilding)."
