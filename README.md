@@ -1,119 +1,182 @@
-# Task Streak — Task Management + Streak
+# Task Streak — real task planner with a guided sample tour
 
-A real, full-stack mobile app built from the reference designs in this folder:
+A full-stack mobile app you can actually use for your own days:
 
-- **React Native + Expo SDK 58** frontend that runs in **Expo Go** on your physical phone.
-- **Node.js + Express 5** backend with a JSON-file database that persists every task and completion. The streak is calculated by the backend from that real task history.
-- Four tabs in one light, editorial visual language: **Task management**, **New tasks**, **Calendar** and **Streak** — an SVG flame with your current streak, a Mon–Sun week strip and a month calendar with per-day status dots.
+- **Guided sample tour first.** The 10 tasks, 50 tracked days and 35-day streak are tutorial data kept in their own sandbox — poke around freely, nothing there touches a real account.
+- **Then it is yours — starting from zero.** Sign in with Google (after the tour, from the sample banner, or from the Account tab) and you get a private account with **0 tasks, 0 completed days, 0-day streak and 0 repeating plans**. The tutorial stays available to replay anytime.
+- **Reset to zero whenever you want.** One button on the Account tab deletes all of *your* tasks, history and repeating plans while keeping your account and sign-in.
+- **Repeating tasks that fit real life.** In **New tasks** choose **just once**, **every day**, **every week**, **every month** or **every year**. A daily habit lands every day, a weekly review every week on its start weekday, rent every month on its day (clamped in shorter months) and renewals every year (Feb 29 → Feb 28 in non-leap years). Every day's copy is checked off independently, and repeating plans can be stopped from Account.
+- **Five light, editorial tabs:** **Task management**, **New tasks**, **Calendar**, **Streak** and **Account** — Expo SDK 58 / React Native frontend, Node.js + Express 5 backend with a JSON-file database.
 
-| Reference | Screen in the app | Screenshot |
-| --- | --- | --- |
-| `76e5a97189e00b19b324cba80a1cacbc.jpg` — light "Task management" | **Task management** tab | `docs/screenshots/tasks.png` |
-| `86ae360e77372a38370e1846dea78483.jpg` — light "Streak" | **Streak** tab | `docs/screenshots/streak.png` |
-| — (own layout, borrowing the Streak reference's status dots) | **Calendar** tab | `docs/screenshots/calendar.png` |
-
-Every screenshot of the running app is in [`docs/screenshots/`](docs/screenshots): task screen (`tasks.png`), focus timer (`focus-timer.png`), new-task form (`new-task.png`), calendar (`calendar.png`), streak (`streak.png`) and the streak guide sheet (`streak-help.png`).
-
-> The old `fb97eb8865002ecd2b786e7f7e1229af.jpg` reference (dark "trove" mood wheel) went with the removed Moments/emotions feature. The file is still in the folder for history, but nothing in the app uses it.
+> ### Open it on your phone now
+> While this computer keeps the two dev servers running and your phone is on the **same Wi-Fi**:
+>
+> - **Expo Go link:** [`exp://192.168.1.85:8081`](exp://192.168.1.85:8081)
+> - **QR code:** [`expo-qr.png`](expo-qr.png) — scan it with Expo Go (Android) or the Camera app (iPhone)
+> - **Browser link (phone or PC):** [`http://192.168.1.85:8081`](http://192.168.1.85:8081)
+> - **Backend health:** [`http://192.168.1.85:4000/api/health`](http://192.168.1.85:4000/api/health)
+>
+> Step-by-step instructions are in [Install on your local phone](#install-on-your-local-phone). If your Wi-Fi IP changes, the links must change too — see [Quick start from scratch](#quick-start-from-scratch).
 
 ---
 
-## 1. Where is the frontend and where is the backend?
+## Screenshots of the running app
 
-| Part | Folder | Stack | What it is |
+All pictures below were captured from the real app (web preview at 390 × 844, zero console errors) on **26 Dec 2026**; every file lives in [`docs/screenshots/`](docs/screenshots).
+
+### First launch: the sample tour
+
+<table>
+<tr>
+<td align="center" width="33%"><img src="docs/screenshots/tutorial.png" width="240" alt="Tutorial slide 1: welcome to the sample tour"><br><b>1 · Sample tour</b><br><sub>Welcome slide over the tutorial data: 10 sample tasks, 35-day demo streak, 50 days of history.</sub></td>
+<td align="center" width="33%"><img src="docs/screenshots/tutorial-repeating.png" width="240" alt="Tutorial slide 3: habits that repeat"><br><b>2 · Repeating tasks</b><br><sub>Every day, every week, every month or every year — set once.</sub></td>
+<td align="center" width="33%"><img src="docs/screenshots/tutorial-signin.png" width="240" alt="Tutorial last slide: start from zero"><br><b>3 · Start from zero</b><br><sub>The last slide asks you to sign in; your own account starts completely empty.</sub></td>
+</tr>
+</table>
+
+### The tutorial / sample tabs
+
+<table>
+<tr>
+<td align="center" width="25%"><img src="docs/screenshots/tasks.png" width="210" alt="Task management tab with sample tour banner"><br><b>Task management</b><br><sub>Banner says this is sample data; 7/10 done, 70%.</sub></td>
+<td align="center" width="25%"><img src="docs/screenshots/new-task.png" width="210" alt="New task form with repeat chips"><br><b>New task</b><br><sub>Title, duration, priority and the repeat chips.</sub></td>
+<td align="center" width="25%"><img src="docs/screenshots/calendar.png" width="210" alt="Calendar tab"><br><b>Calendar</b><br><sub>Month grid with done/open dots and a selected-day card.</sub></td>
+<td align="center" width="25%"><img src="docs/screenshots/streak.png" width="210" alt="Streak tab with 35-day demo streak"><br><b>Streak</b><br><sub>Flame hero, Mon–Sun strip and status-dot month calendar.</sub></td>
+</tr>
+</table>
+
+<table>
+<tr>
+<td align="center" width="33%"><img src="docs/screenshots/focus-timer.png" width="240" alt="Focus timer sheet running on a sample task"><br><b>Focus timer</b><br><sub>Dark countdown sheet with pause and complete.</sub></td>
+<td align="center" width="33%"><img src="docs/screenshots/streak-help.png" width="240" alt="Streak rules help sheet"><br><b>Streak rules</b><br><sub>Help sheet explaining green, orange, red and rest days.</sub></td>
+<td align="center" width="33%"><img src="docs/screenshots/account-demo.png" width="240" alt="Signed-out Account tab"><br><b>Account before sign-in</b><br><sub>Sample-tour card: sign in with Google, replay the tutorial, see account perks.</sub></td>
+</tr>
+</table>
+
+### Sign in → your empty account → repeating plans → reset
+
+<table>
+<tr>
+<td align="center" width="25%"><img src="docs/screenshots/sign-in.png" width="210" alt="Sign in sheet"><br><b>Sign in</b><br><sub>Google sign-in sheet. Quick-start mode (no OAuth client ID yet) asks for your Google email.</sub></td>
+<td align="center" width="25%"><img src="docs/screenshots/empty-tasks.png" width="210" alt="Empty task day for a new account"><br><b>Your day starts at zero</b><br><sub>0/0 completed, 0% and no sample tasks.</sub></td>
+<td align="center" width="25%"><img src="docs/screenshots/account-empty.png" width="210" alt="Account tab for a new account with zero stats"><br><b>Your account at zero</b><br><sub>Profile, all stats 0, no repeating plans yet.</sub></td>
+<td align="center" width="25%"><img src="docs/screenshots/new-task-daily.png" width="210" alt="New task with every day selected"><br><b>Pick a repeat</b><br><sub>“Every day, starting sat dec 26.” explained before saving.</sub></td>
+</tr>
+<tr>
+<td align="center" width="25%"><img src="docs/screenshots/task-repeating.png" width="210" alt="Task list with repeat pills"><br><b>Repeating tasks in your day</b><br><sub>Each copy carries its repeat pill (every day / month / year).</sub></td>
+<td align="center" width="25%"><img src="docs/screenshots/account.png" width="210" alt="Signed-in account with stats and repeating plans"><br><b>Your numbers</b><br><sub>Tasks, completed, open, current/best streak and repeating plans.</sub></td>
+<td align="center" width="25%"><img src="docs/screenshots/account-plans.png" width="210" alt="Repeating plans and reset card"><br><b>Manage repeating plans</b><br><sub>Stop a plan, or reset everything to zero.</sub></td>
+<td align="center" width="25%"><img src="docs/screenshots/reset-confirm.png" width="190" alt="Reset confirmation dialog"><br><b>Reset confirmation</b><br><sub>“keep my data” or “reset to zero”; the account and sign-in stay.</sub></td>
+</tr>
+</table>
+
+---
+
+## How the product works
+
+### 1. The sample tour is separate tutorial data
+
+- The backend keeps a dedicated `demo` record (`backend/data/db.json`). On the very first screen you are looking at that record, not an account.
+- Sample contents for "today": **10 tasks (7 done → 70%)**, plus **49 days of history** before today = **50 tracked days** (39 green `done`, 8 orange `partial` including today, 3 red `missed`), **206 tasks** in total (178 completed, 28 open). The current streak and best streak are both **35 days**.
+- Because the sample would go stale otherwise, the backend rebuilds it for the new date whenever the calendar day changes. The same 10/7/70% day, history and 35-day streak are always waiting as the tour.
+- While signed out, every edit you make (completing, adding, deleting, stopping plans) only touches the sample. Signing in, signing out or resetting **never modifies the sample**, and signed-in users **never see** sample tasks.
+- `POST /api/dev/reset` (or `npm run reset`) restores the sample immediately; with `{ "all": true }` it also removes all accounts and sessions (handy for a clean local demo or tests).
+
+### 2. Sign in with Google → a private account from zero
+
+- **Entry points:** the last slide of the tour (**Sign in with Google account** / **Continue with Google**), the green **sample tour data** banner on every sample tab, and **Account → sign in with Google**.
+- **What the server does:** verifies the Google ID token (signature-backed token info from Google, checks audience against `GOOGLE_CLIENT_ID`, issuer, expiry, verified email and `sub`), finds the account by Google `sub` (or creates it), and returns a 30-day session token.
+- **What a new account contains:** nothing. `0` tasks, `0` completed days, `0` current streak, `0` best streak, `0` repeating plans — and the Streak tab shows *“Finish a task to start your streak”*. The same Google account signing in again gets the **same** account and data back.
+- **Sessions:** random 64-character token stored in AsyncStorage (`taskstreak.auth-token`) and sent as `Authorization: Bearer <token>`. Signing out revokes only that token and returns you to the sample tour; your account data stays saved. A bad or expired token gets `401`.
+- **Account tab (signed in):** profile card (initials, name, email, Google/quick sign-in badge, join date), six stat boxes (tasks, completed, still open, current streak, best streak, repeating plans), all repeating plans with per-plan done/planned counts and **stop**, the **reset everything to zero** card, and **sign out**.
+- **Reset to zero:** asks for confirmation (“reset your account?”), then calls `POST /api/account/reset`. It deletes every task, completion, streak day and repeating plan belonging to that account. The account, profile and active session stay, so you remain signed in and start again from an empty plan. Other accounts and the sample tour are untouched.
+
+### 3. Quick-start sign-in vs. real Google OAuth
+
+The Google flow is fully wired in the app and backend, but Google requires **your own OAuth client ID**; no client ID is committed to this repo.
+
+| Mode | When it is on | What the user does | Good for |
 | --- | --- | --- | --- |
-| **Frontend** (mobile app) | **`mobile/`** | Expo SDK 58.1.5, React Native 0.88, React 19.3, Expo Router 58, TypeScript | The app your phone runs in **Expo Go**. All screens, navigation, animations, fonts and API calls live here. |
-| **Backend** (API + database) | **`backend/`** | Node.js (≥ 20), Express 5, `cors`, JSON file storage | REST API on port **4000**. Validates requests, stores tasks in `backend/data/db.json` and computes the streak from them. |
+| **Real Google OAuth** | `GOOGLE_CLIENT_ID` is set on the backend and a Google client ID is available to the app (`EXPO_PUBLIC_GOOGLE_WEB_CLIENT_ID`, `EXPO_PUBLIC_GOOGLE_CLIENT_ID`, or the server value) | Picks a Google account in the Google consent/popup flow; backend verifies the returned ID token. | Real use, web preview, development/production builds |
+| **Local quick sign-in** | `ALLOW_LOCAL_LOGIN` is not `false`, and `NODE_ENV` is not `production` (or `ALLOW_LOCAL_LOGIN=true` explicitly) and no Google client is configured — or you tap **Use local quick sign-in instead** | Types the **Google email** (and optional name) to open/create an account with that email. **The email is not verified.** | Trying the account/tutorial flow instantly, local development, Expo Go |
 
-> **Short version:** run the backend from **`backend/`**, run the Expo dev server from **`mobile/`**, then scan the QR code with **Expo Go** on your phone.
+> **This machine right now:** no `GOOGLE_CLIENT_ID` is set, so the app is in **quick-start mode** — you enter your Google email, get your own empty account, and every account feature (reset, repeating tasks, sign-out, sign-in again) works. To turn on verified Google sign-in, follow [Enable real Google sign-in](#enable-real-google-sign-in). Use quick sign-in only for local development; never expose it publicly with `ALLOW_LOCAL_LOGIN=true`.
 
-```
-Todo task app/
-├── mobile/                      ← FRONTEND (Expo React Native app, runs in Expo Go)
-│   ├── app.json                 Expo config (name: Task Streak, slug: task-streak, scheme: taskstreak, SDK 58)
-│   ├── package.json             expo, expo-router, react-native-svg, expo-font, …
-│   ├── assets/                  App icons + splash assets
-│   └── src/
-│       ├── app/                 Expo Router routes (file-based)
-│       │   ├── _layout.tsx      Fonts, StatusBar, root <Stack>
-│       │   └── (tabs)/
-│       │       ├── _layout.tsx  JS <Tabs> with the custom floating BottomNav
-│       │       ├── index.tsx    Task management screen (week strip, goal card, tasks, timer)
-│       │       ├── new-task.tsx New task form  →  POST /api/tasks
-│       │       ├── calendar.tsx Month grid + selected-day summary
-│       │       └── streak.tsx   Streak screen  →  GET /api/streak
-│       ├── api/client.ts        API base-URL resolution + typed fetch helpers
-│       ├── components/          BottomNav, GoalCard, TaskRow, TaskSkeleton, TimerSheet,
-│       │                        Flame (Flame + StreakFlame), StreakHelpSheet, AppText
-│       ├── constants/streak.ts  Streak palette + Monday-first weekday labels
-│       ├── context/AppContext.tsx Shared selected date, refresh counter, streak count, toasts
-│       ├── hooks/useTasks.ts    Task loading / refresh / optimistic completion
-│       ├── utils/               date helpers, haptics
-│       ├── theme.ts             Colors, fonts, shadows
-│       └── types.ts             Shared TypeScript types
-├── backend/                     ← BACKEND (Express REST API + JSON database)
-│   ├── package.json             scripts: start, dev, reset
-│   ├── data/db.json             Created automatically at runtime (tasks only)
-│   └── src/
-│       ├── server.js            Starts the API on 0.0.0.0:4000, prints LAN URLs
-│       ├── app.js               Express routes, validation, error handling
-│       ├── store.js             JSON-file persistence, demo seeding, streak calculation
-│       ├── seed.js              10 demo tasks for today + 49 days of history
-│       ├── dates.js             Safe YYYY-MM-DD helpers
-│       └── reset.js             `npm run reset` — restores demo data
-├── docs/screenshots/            Verified screenshots of the running app
-├── expo-qr.png                  QR code for exp://192.168.1.85:8081 (scan with Expo Go)
-├── package.json                 Root convenience scripts (backend / mobile / web / reset / typecheck / doctor)
-├── .gitignore
-├── 76e5a97189e00b19b324cba80a1cacbc.jpg   Reference: Task management screen
-├── 86ae360e77372a38370e1846dea78483.jpg   Reference: Streak screen
-├── fb97eb8865002ecd2b786e7f7e1229af.jpg   Older reference from the removed Moments tab (unused)
-└── README.md                    ← you are here
-```
+### 4. Repeating tasks
+
+Choose a repeat in **New tasks → repeat?**:
+
+| Chip | Rule | Example (start Dec 26, 2026) | Off days |
+| --- | --- | --- | --- |
+| `just once` | One task on the chosen day | Only on saturday, december 26. | — |
+| `every day` | Every day from the start date onward | Every day, starting sat dec 26. | none |
+| `every week` | Same weekday as the start date | Every saturday, starting sat dec 26. | other weekdays |
+| `every month` | Same day-of-month as the start date, clamped to the last day of shorter months | Every month on day 26 (or the last day of shorter months), starting sat dec 26. | — |
+| `every year` | Same month + day as the start date; Feb 29 falls on Feb 28 in non-leap years | Every year on december 26, starting sat dec 26. | — |
+
+- The green line under the chips explains the exact rule before you save; the day stepper is labelled **start day** when repeating. The button label becomes **Repeating plan saved — every day / week / month / year** after saving.
+- Each repeating plan is stored once (`series`) and **per-day task copies** are created lazily for the day/range you open (and through today for the streak). Every day has its own `completed` flag, so finishing today's copy does not finish tomorrow's.
+- Task rows show a green repeat pill (`every day`, `every month`, …). Repeating copies cannot be moved to another date and their recurrence cannot be changed (the backend rejects both with `400`); **stop** the plan on the Account tab (confirmation warns that already-completed days from that plan are removed too) or create a new plan.
+- Monthly clamping example: a plan started **Jan 31** lands on **Feb 28** (or Feb 29 in a leap year), then **Mar 31**, **Apr 30**, **May 31**, … A yearly plan started **Feb 29, 2024** lands on **Feb 28** in 2025–2027 and **Feb 29** again in 2028. Both rules are covered by backend tests.
+
+### 5. Other things the app does
+
+- **Task management:** week strip (7 days around the selected day), goal card (`X/Y completed`, big `%`, 10-dot grid), pending tasks first (optional orange `very important` pill, duration pill, black **start** button), then completed tasks (green `✓ done` pill, struck title, tap row to restore). The focus timer is a dark bottom sheet with countdown, pause/resume, progress and **complete** (auto-completes at `0:00`).
+- **New tasks:** title, duration chips (15/30/50/90/120 min or custom 1–600), optional **very important**, repeat chips, start-day stepper with **today** shortcut, live footer summary, double-submit protection and inline errors.
+- **Calendar:** full month grid (Sunday-first), done/open dots, month arrows, **today** pill, selected-day summary and **add a task** (prefills that date in New tasks) / **view task(s)**.
+- **Streak:** week strip with hand-drawn SVG flame for a fully done day, orange `!` for a partial day (or today while still open), red `×` for a past day with nothing done, dashed circles for rest/future days; big flame hero with the streak count; month calendar dots; selected-day strip; **personal best**; help sheet explaining the rules.
+- **Streak rules:** a day with ≥1 completed task counts (green or orange); a past day with planned tasks and 0 done breaks it; a day with nothing planned is a rest day and is skipped; today only starts counting once at least one task is done (otherwise the streak is measured up to yesterday and today stays orange, never red). `bestStreak` is the longest counting run. The streak is never stored — it is recomputed from tasks on every request.
+- **Bottom navigation:** floating dark bar, horizontally scrollable, five tabs with live subtitles (e.g. `10 tasks today`, `no tasks yet · sign in`, `sample tour · sign in`, `sara's plan`, `35 days streak`).
 
 ---
 
-## 2. Run it on your phone right now
+## Install on your local phone
 
-The backend and Expo dev server were already started on this computer during setup. While they are still running and your phone is on the **same Wi-Fi**:
+Links work while the two dev servers are running on this computer (`192.168.1.85`) and the phone is on the **same Wi-Fi**. The Expo dev server is in **LAN** mode on port `8081`; the backend listens on `0.0.0.0:4000`.
 
 | What | Address |
 | --- | --- |
-| Backend API | `http://192.168.1.85:4000` |
-| Expo dev server | `http://192.168.1.85:8081` |
 | Expo Go URL | **`exp://192.168.1.85:8081`** |
-| QR code | [`expo-qr.png`](expo-qr.png) (root of this folder) |
+| QR code | [`expo-qr.png`](expo-qr.png) (decodes to `exp://192.168.1.85:8081`) |
+| Web preview (phone/PC browser) | **`http://192.168.1.85:8081`** |
+| Backend API | `http://192.168.1.85:4000` (health: `/api/health`) |
 
-![Expo Go QR code](expo-qr.png)
+![Expo Go QR code — scan with Expo Go or the phone Camera](expo-qr.png)
 
 ### Steps on your phone
 
-1. Install **Expo Go** from the Play Store / App Store and make sure it is up to date (this project uses **Expo SDK 58**, so Expo Go must support SDK 58).
-2. Connect your phone to the **same Wi-Fi network** as this computer (`Wally 2`).
-3. Open **Expo Go → Scan QR code** on Android (on iPhone, scan with the **Camera** app), then point it at `expo-qr.png`.
-   - Alternatively, type `exp://192.168.1.85:8081` into Expo Go's "Enter URL manually" field.
-4. The JS bundle loads (a few seconds the first time) and the **Task management** screen opens with today's 10 demo tasks (7 done = 70%) and 3 pending.
-5. Swipe/tap the tabs at the bottom: **Task management**, **New tasks**, **Calendar**, **Streak** (the 4th tab shows a 35-day demo streak).
+1. Install **Expo Go** from Google Play / the App Store and make sure it is up to date (this project uses **Expo SDK 58**). On iPhone you can also simply point the system **Camera** at the QR code, which opens the link in Expo Go.
+2. Connect the phone to the **same Wi-Fi** as this computer.
+3. Scan [`expo-qr.png`](expo-qr.png):
+   - **Android:** Expo Go → **Scan QR code**.
+   - **iPhone:** Camera app → tap the banner.
+   - Or copy **`exp://192.168.1.85:8081`** into Expo Go's **Enter URL manually** field (or open the link on the phone).
+4. Wait for the JS bundle to download the first time (a few seconds on LAN), then:
+   - **First screen = the 5-slide sample tour.** Swipe through or tap **skip**.
+   - On the last slide tap **Sign in with Google account** (or **explore the sample first** and use the green **sign in** banner later).
+   - In quick-start mode enter the Google email (and optional name) you want for your account → your own plan starts at **0 tasks / 0% / 0-day streak**, with no sample data and no sample banner.
+   - Go to **New tasks**, add e.g. “Morning walk” and choose **every day** — it appears on today's list and on future days, with an `every day` pill.
+   - Finish a task (or run the focus timer) to turn today green and start a 1-day streak.
+   - On **Account** see your stats and repeating plans; use **reset everything to zero** → **reset to zero** to wipe your data and start over with the same account, or **sign out** to return to the sample tour.
+5. To try it without Expo Go, open **`http://192.168.1.85:8081`** in Chrome/Safari on the phone (same Wi-Fi) or on this PC. The web preview talks to `http://<host>:4000` automatically.
 
-> **Important:** the two servers are normal background processes on this computer, not Windows services. They run until you stop them or reboot. After a reboot (or if your Wi-Fi IP changes), start them again with Section 3 — the QR code must then point at the new IP.
->
-> Logs and PID files from the current live session are in `.run/` (`expo.out.log`, `backend.out.log`, `expo.pid`, `backend.pid`).
+> These are development servers running on this computer, not a hosted service. They stop when the computer sleeps/restarts or the terminals are closed. After a reboot, or if the Wi-Fi IP changes, follow the next section; links then use the new IP.
 
 ---
 
-## 3. Quick start from scratch
+## Quick start from scratch
 
-Requirements: **Node.js 20+** and npm on the computer; **Expo Go (SDK 58)** and a phone on the same Wi-Fi.
+**Requirements:** Node.js **20+** and npm on the computer, a phone with **Expo Go (SDK 58)**, and both devices on the same Wi-Fi.
 
 ### Terminal 1 — backend (API on port 4000)
 
 ```powershell
 cd backend
 npm install
-npm start          # or: npm run dev   (restarts on file changes)
+npm start          # or: npm run dev  (restarts on file changes)
 ```
 
-You should see:
+Expected startup output (the middle line may show several network adapters; use the **Wi-Fi** one):
 
 ```
   Task Management API is running
@@ -121,7 +184,9 @@ You should see:
   Phone:    http://<your-computer-ip>:4000  (use the Wi-Fi address below)
             http://192.168.1.85:4000  (Wi-Fi)
   Data:     ...\backend\data\db.json
-  Demo seed: enabled (demo tasks for today + 49-day streak history)
+  Auth:     local sign-in enabled · Google not configured (set GOOGLE_CLIENT_ID)
+  Demo seed: enabled (tutorial data only: 10 sample tasks today + 49-day streak history)
+  Accounts: each signed-in user starts with zero tasks.
 ```
 
 ### Terminal 2 — frontend (Expo dev server on port 8081)
@@ -132,275 +197,353 @@ npm install
 npx expo start --lan
 ```
 
-- The terminal prints a QR code and the URL `exp://<your-computer-ip>:8081`.
-- Scan it with Expo Go as described above.
-- Or, from the repo root: `npm run backend` and `npm run mobile` do the same thing.
+- The terminal prints a fresh QR code and `exp://<your-computer-ip>:8081`; scan it with Expo Go.
+- If your IP is not `192.168.1.85`, the links at the top of this README and `expo-qr.png` are for the old IP — use the QR/URL from this terminal instead. Find your IPv4 address with `ipconfig` (Wi-Fi adapter).
+- From the repo root, the same thing is available as short scripts:
 
-### Optional — browser preview on the computer
+| Root script | Does |
+| --- | --- |
+| `npm run install:all` | `npm install` in `backend/` and `mobile/` |
+| `npm run backend` | starts the API (`backend/`, port 4000) |
+| `npm run mobile` | starts Expo (`mobile/`, LAN, port 8081) |
+| `npm run web` | Expo web preview |
+| `npm run reset` | calls `POST /api/dev/reset` if the backend is running, otherwise deletes the local DB so it reseeds on next start |
+| `npm run typecheck` | `npx tsc --noEmit` in `mobile/` |
+| `npm run doctor` | `npx expo-doctor` in `mobile/` |
+
+### Run the checks
+
+```powershell
+cd backend
+npm test                    # 12 API tests (tutorial, auth, repeats, reset, Google token verification)
+cd ..\mobile
+npx tsc --noEmit
+npx expo-doctor
+```
+
+### How the phone finds the backend
+
+Implemented in [`mobile/src/api/client.ts`](mobile/src/api/client.ts):
+
+1. `EXPO_PUBLIC_API_URL` if set — use this for tunnel mode or a deployed backend.
+2. Otherwise the computer's LAN IP is read from the Expo dev server (`hostUri`, e.g. `192.168.1.85:8081`) and the app calls **port 4000 on that same host**.
+3. Fallbacks: Android emulator `10.0.2.2`, iOS simulator / web on localhost, web `window.location.hostname`.
+4. `EXPO_PUBLIC_API_PORT` changes the assumed API port. Requests time out after 10 seconds with a friendly error that includes the API URL it tried.
+
+For tunnel mode (`npx expo start --tunnel`), the JS bundle loads from anywhere but a private `192.168.x.x` API is still unreachable — expose the backend publicly and set `EXPO_PUBLIC_API_URL` in `mobile/.env.local`, then restart Expo.
+
+---
+
+## Enable real Google sign-in
+
+The app already implements the whole flow: `SignInSheet` launches `expo-auth-session`'s Google ID-token request, sends the ID token to `POST /api/auth/google`, and the backend verifies it with Google before creating/reusing the account. You only need to supply your own Google OAuth credentials.
+
+### 1. Create the OAuth client ID (Google Cloud Console)
+
+1. Open <https://console.cloud.google.com/> → create or select a project.
+2. Configure the **OAuth consent screen** (Google Auth Platform): External audience, app name, support email, developer contact. While the app is in **Testing**, add your Google account under **Test users**.
+3. Go to **Credentials → Create credentials → OAuth client ID** and choose **Web application**.
+   - **Authorized JavaScript origins:** `http://localhost:8081` and `http://192.168.1.85:8081` (add your current web origin if the IP changes).
+   - **Authorized redirect URIs:** `http://localhost:8081` and `http://192.168.1.85:8081` (Expo's web auth redirects back to the page origin; if Google shows a `redirect_uri_mismatch`, copy the exact URI from the error into this list).
+4. Copy the client ID (looks like `1234567890-abc123.apps.googleusercontent.com`).
+
+### 2. Point the backend at it
+
+The backend reads `GOOGLE_CLIENT_ID` from the environment (comma-separate several IDs if you need more than one allowed audience). In PowerShell, in the terminal that runs the backend:
+
+```powershell
+cd backend
+$env:GOOGLE_CLIENT_ID = "1234567890-abc123.apps.googleusercontent.com"
+# Optional: require verified Google sign-in and disable the unverified local form
+$env:ALLOW_LOCAL_LOGIN = "false"
+npm start
+```
+
+`GET /api/auth/config` should now report `"googleEnabled": true`. `NODE_ENV=production` disables both the dev reset route and (unless explicitly set to `true`) local quick sign-in. If you prefer an env file, Node 20.6+ can load it directly: `node --env-file=.env src/server.js` (this repo does not commit a `.env` and `.env*` is git-ignored).
+
+### 3. Point the mobile app at it
+
+Create `mobile/.env.local` (git-ignored) and restart Expo with a cleared cache:
+
+```env
+EXPO_PUBLIC_GOOGLE_WEB_CLIENT_ID=1234567890-abc123.apps.googleusercontent.com
+# Optional aliases / native build IDs:
+# EXPO_PUBLIC_GOOGLE_CLIENT_ID=...        (same as web client)
+# EXPO_PUBLIC_GOOGLE_IOS_CLIENT_ID=...    (iOS OAuth client for development builds)
+# EXPO_PUBLIC_GOOGLE_ANDROID_CLIENT_ID=... (Android OAuth client for development builds)
+```
 
 ```powershell
 cd mobile
-npm run web        # or press "w" in the Expo terminal → http://localhost:8081
+npx expo start --lan --clear
 ```
 
-The web preview calls the backend at `http://localhost:4000`. (Web support is included via `react-native-web`; the phone in Expo Go remains the primary target.)
+The sign-in sheet now shows **Continue with Google**; tapping it opens Google's account picker (the backend still accepts the ID token only if its audience matches `GOOGLE_CLIENT_ID`).
+
+### Expo Go, web and native builds — what to expect
+
+- **Web preview** (`http://localhost:8081` / LAN IP): the simplest place to try the full Google popup; it only needs the Web application client ID above.
+- **Expo Go on the phone:** Google OAuth redirects in Expo Go are restricted, so the quick-start email form remains the practical path there (when local sign-in is enabled, the sheet also offers **Use local quick sign-in instead**). For verified Google sign-in on a phone, use a **development/production build** (`npx expo run:android` / `npx expo run:ios` or EAS Build) with the Android client (package `com.taskstreak.app` + your signing SHA-1) and/or iOS client (bundle ID `com.taskstreak.app`) added in Google Cloud Console and their IDs in `mobile/.env.local`. Expo Go cannot load custom native OAuth redirect schemes.
+- **Before exposing a backend publicly:** turn off local quick sign-in, use HTTPS, keep `GOOGLE_CLIENT_ID` restricted to your origins, and consider replacing the JSON file/AsyncStorage session with a real database and secure storage. The current storage is ideal for a self-hosted personal planner, not for a public multi-tenant service.
 
 ---
 
-## 4. How the phone finds the backend
+## Project structure
 
-Defined in [`mobile/src/api/client.ts`](mobile/src/api/client.ts):
-
-1. **`EXPO_PUBLIC_API_URL`** — if set, it is used as-is. Use this for tunnel mode or a deployed backend.
-2. **Otherwise, automatic LAN detection** — the app reads the computer's Wi-Fi IP from the Expo dev server (`Constants.expoConfig.hostUri` / `debuggerHost`, e.g. `192.168.1.85:8081`) and calls **port 4000 on that same computer**. On this machine that is `http://192.168.1.85:4000`, so no configuration is needed.
-3. **Fallbacks** — Android emulator `10.0.2.2`, iOS simulator / web `localhost`.
-
-Other details:
-
-- `EXPO_PUBLIC_API_PORT` changes the assumed backend port (default `4000`).
-- Requests time out after 10 s and show a friendly message on screen ("Can't reach the server. Make sure the backend is running and your phone is on the same Wi-Fi.").
-- The API base URL is also shown in error states so it is easy to see what the phone tried.
-
-### Override for tunnel mode / deployed API
-
-Create `mobile/.env.local` (or set the variable in your shell before `npx expo start`):
-
-```env
-# Phone on another network / using `npx expo start --tunnel`:
-EXPO_PUBLIC_API_URL=https://your-public-backend-url
+```
+Todo task app/
+├── mobile/                           FRONTEND — Expo SDK 58 + Expo Router (runs in Expo Go)
+│   ├── app.json                      Expo config: name Task Streak, slug task-streak, scheme taskstreak
+│   ├── package.json                  expo, expo-router, expo-auth-session, expo-web-browser, async-storage, …
+│   ├── .env.local                    (optional, git-ignored) EXPO_PUBLIC_* overrides
+│   └── src/
+│       ├── app/
+│       │   ├── _layout.tsx           Fonts, StatusBar, Stack; waits for auth restore, mounts SignInSheet + TutorialModal
+│       │   └── (tabs)/
+│       │       ├── _layout.tsx       Custom <Tabs> + floating BottomNav
+│       │       ├── index.tsx         Task management (banner, week strip, goal card, tasks, focus timer)
+│       │       ├── new-task.tsx      New task form with repeat chips and start-day stepper
+│       │       ├── calendar.tsx      Month grid + selected-day card
+│       │       ├── streak.tsx        Streak hero, week strip, month grid, help sheet
+│       │       └── account.tsx       Account: signed-out tour card / profile, stats, repeating plans, reset, sign out
+│       ├── api/client.ts             API base-URL resolution, bearer token, typed fetch helpers for every route
+│       ├── components/               TutorialModal, SignInSheet, DemoBanner, ConfirmDialog, BottomNav, TaskRow,
+│       │                             GoalCard, TimerSheet, Flame, StreakHelpSheet, TaskSkeleton, AppText
+│       ├── context/AuthContext.tsx   Session restore, tutorial flag, sign-in/out, reset, replay tutorial
+│       ├── context/AppContext.tsx    Shared selected date, refresh counter, streak count, toasts, sign-in sheet
+│       ├── hooks/useTasks.ts         Task loading, refresh, optimistic completion
+│       ├── utils/recurrence.ts       Repeat options, labels, human descriptions
+│       ├── utils/date.ts             Local YYYY-MM-DD helpers, week strip, month grids
+│       ├── theme.ts                  Light palette, Inter fonts, soft shadows
+│       └── types.ts                  Shared TypeScript types (Task, Series, AuthUser, AccountOverview, …)
+├── backend/                          BACKEND — Node.js + Express 5 + JSON-file database
+│   ├── package.json                  scripts: start, dev, reset, test
+│   ├── data/db.json                  created at runtime, git-ignored (schema version 3)
+│   ├── test/api.test.js              12 API tests via node:test
+│   └── src/
+│       ├── server.js                 starts Express on 0.0.0.0:4000, prints LAN URLs + auth/demo status
+│       ├── app.js                    routes, validation, scope middleware, error handler
+│       ├── store.js                  v3 database, accounts/sessions, tutorial data, recurrence, account reset, streak
+│       ├── seed.js                   deterministic 10 sample tasks + 49-day history
+│       ├── dates.js                  safe YYYY-MM-DD helpers
+│       └── reset.js                  npm run reset
+├── docs/screenshots/                 PNG screenshots of the running app (listed above)
+├── expo-qr.png                       QR for exp://192.168.1.85:8081
+├── package.json                      root convenience scripts
+├── .gitignore                        ignores node_modules, .expo, dist, .run, backend/data, env files
+└── README.md
 ```
 
-With `--tunnel`, the phone can load the JS bundle from anywhere, but it still cannot reach a private `192.168.x.x` address — expose the backend publicly (ngrok, Cloudflare Tunnel, a VPS…) and point `EXPO_PUBLIC_API_URL` at it. Restart Expo after changing env variables.
+### Database layout (`backend/data/db.json`, version 3)
+
+```jsonc
+{
+  "version": 3,
+  "demo": { "date": "2026-12-26", "tasks": [ /* tutorial tasks */ ], "series": [] },
+  "users": [
+    {
+      "id": "usr_…", "email": "you@gmail.com", "name": "Your Name", "picture": null,
+      "provider": "google" | "local", "googleSub": "…", "createdAt": "…",
+      "tasks": [ /* only this user's tasks, starting empty */ ],
+      "series": [ /* only this user's repeating plans, starting empty */ ]
+    }
+  ],
+  "sessions": [ { "token": "…", "userId": "usr_…", "createdAt": "…", "expiresAt": 1790000000000 } ]
+}
+```
+
+- Version 2 databases (old single-user demo) migrate automatically: their tasks become the tutorial `demo`, and no account is created. Older version 1 (Moments) databases are replaced with a fresh v3 tutorial.
+- Override the file with `DATA_FILE=/path/to/file.json`; override session lifetime only in code (`SESSION_DAYS = 30`).
 
 ---
 
-## 5. What the app does
+## Backend API
 
-### Task management tab (`/`, `mobile/src/app/(tabs)/index.tsx`)
+Base URL: `http://localhost:4000` (or `http://192.168.1.85:4000` from a phone). JSON in/out, CORS open.
 
-- Lowercase **month header** (`december`) with `<` / `>` chevrons that move the selected day by one week.
-- **7-day strip** centered on the selected day, with month-wrapping dates, "today" emphasis and a dark active pill.
-- **Goal card**: `today's tasks goal`, `X/Y completed`, large percentage and a 10-dot progress grid (done dots dark green).
-- **Task list** — pending tasks first, completed ones after:
-  - pending: optional orange `very important` pill, gray duration pill, title, black circular **start** button;
-  - completed: green `✓ done` pill, struck + dimmed title, gray pill with a check icon; tap the row to move it back to pending.
-- **Focus timer sheet** (tap **start**): dark bottom sheet with countdown (`durationMin × 60`), pause / resume, progress bar, auto-complete at `0:00`, **complete** button (`PATCH { completed: true }`), inline error handling. Completing updates the goal card, the list, the bottom-nav subtitle and the Calendar.
-- Pull-to-refresh, skeleton loader, empty state ("nothing planned yet"), and an error state with the API URL and a retry button.
-- Selecting a date elsewhere (Calendar, New tasks, Streak) updates `selectedDate` and the week strip recenters when the tab gains focus.
+**Scope rule for all task/series/streak routes**
 
-### New tasks tab (`/new-task`, `mobile/src/app/(tabs)/new-task.tsx`)
+| Request | Scope |
+| --- | --- |
+| No `Authorization` header | Shared **tutorial** data (`scope: "tutorial"`) |
+| `Authorization: Bearer <valid token>` | That user's **account** (`scope: "account"`) |
+| Invalid/expired token or malformed header | `401 { error }` |
 
-- Editorial form: title, duration chips (`15 / 30 / 50 / 90 / 120` min + custom whole number 1–600), `very important` toggle, and a day stepper with a tap-for-today shortcut.
-- Submitting sends `POST /api/tasks`, bumps the shared data version so other screens refresh, selects the chosen date and returns to the Task management tab with a toast.
-- Double-submit protection, inline validation and server-error display.
+### Auth + account endpoints
 
-### Calendar tab (`/calendar`, `mobile/src/app/(tabs)/calendar.tsx`)
-
-- 6-row, Sunday-first **month grid** with the selected day as a dark circle, today marked in green, legend for `done` (green dot) and `still open` (orange dot), up to 3 dots per day.
-- Month arrows keep the day-of-month clamped to the target month's length; the **today** pill jumps back to the current date.
-- Loads a range via `GET /api/tasks?from=&to=` and shows a **selected day** summary card: open tasks, completed count, percent ring, **add a task** (opens the form prefilled for that day) and **view task(s)** (jumps to the Task tab).
-- Refresh on focus and after mutations (shared `dataVersion`).
-
-### Streak tab (`/streak`, `mobile/src/app/(tabs)/streak.tsx`)
-
-- The light **Streak** screen from `86ae360e…jpg`: down-arrow button top-left (returns to the Task tab), `?` circle top-right (opens the guide sheet), bold **Streak** title.
-- **Mon–Sun week strip** for the week containing today:
-  - green day (all tasks done) → hand-drawn SVG **flame**;
-  - today while still open, or a day that was partly done → orange **`!`** circle;
-  - a past day that was missed → red **`×`** circle;
-  - future or rest days → **dashed circle with the date number**.
-- **Hero**: a large hand-drawn SVG flame with the current streak count overlaid in bold Inter with a thick white outline, and the caption `N Days following your plan` (or "Finish a task to start your streak" when the count is 0).
-- **Month calendar card** (soft gray, large radius): `←` / `→` month arrows, Monday-first `Mo Tu We Th Fr Sa Su` header, and a colored dot under every tracked day — green `done`, orange `partial`, red `missed`, none for rest days, before tracking started or future dates. The selected day is a dark pill with a white number and dot; today gets a subtle tint when another day is selected.
-- **Selected-day strip** below the card: `today · friday, december 25` / `3 of 5 tasks done · 60%` (or `rest day · no tasks planned`, `upcoming · nothing planned yet`); tapping it opens that day on the Task tab. A `personal best · N days` line sits underneath.
-- `?` opens the **StreakHelpSheet** bottom sheet ("how it works · your streak"), explaining all five markers: green day, orange day, red day, rest day and today, with a `got it` button.
-- Pull-to-refresh, loading ("counting your days…"), error state with retry, inline refresh error, and automatic refetch on focus and whenever tasks change elsewhere (`dataVersion`). It reports `currentStreak` to the app context, which powers the bottom-nav subtitle.
-
-**How the streak is counted** (all on the backend, `GET /api/streak`):
-
-| Day status | When | Week strip | Calendar |
+| Method | Path | Auth | What it does |
 | --- | --- | --- | --- |
-| `done` | every planned task is finished | flame | green dot |
-| `partial` | some tasks finished, **or today while the day is still open** | orange `!` | orange dot |
-| `missed` | a **past** day with tasks planned and none finished | red `×` | red dot |
-| `none` | rest day — nothing planned | dashed date circle | no dot |
+| `GET` | `/api/auth/config` | none | `{ googleEnabled, googleClientId, localLoginEnabled }` for the sign-in sheet |
+| `POST` | `/api/auth/google` | none | Body `{ idToken }`. Verifies Google ID token, finds/creates user by `sub`, returns `{ token, user, created }`. `503` if `GOOGLE_CLIENT_ID` is not set, `401` if Google rejects/does not verify the token |
+| `POST` | `/api/auth/local` | none | Body `{ email, name? }`. Development quick sign-in. Creates/reuses an account by email with zero tasks. `403` if local sign-in is disabled, `400` for invalid input |
+| `GET` | `/api/auth/me` | Bearer | `{ user }` for the current session |
+| `POST` | `/api/auth/logout` | Bearer | `{ ok: true }`; revokes only this token |
+| `GET` | `/api/account/overview` | Bearer | `{ user, stats: { totalTasks, completedTasks, openTasks, seriesCount, currentStreak, bestStreak } }` |
+| `POST` | `/api/account/reset` | Bearer | Wipes this user's tasks + series only; returns `{ ok, message, removed: { removedTasks, removedSeries }, overview }`. Account and session stay valid |
 
-- A day with `completed > 0` (green **or** orange) counts toward the streak. A `missed` day breaks it. A `none` rest day is skipped — it neither adds to nor breaks it.
-- **Today** starts counting as soon as at least one task is done. Until then the streak is measured up to yesterday, so an unfinished day never costs you, and today is never shown as missed (it stays orange `!`).
-- `bestStreak` is the longest run of counting days in the tracked history.
-- Future dates are not in `days`; the calendar shows them as upcoming with no dot.
+### Tasks, repeating plans and streak
 
-### Bottom navigation (`mobile/src/components/BottomNav.tsx`)
-
-- Floating dark rounded bar with the active tab larger and a live subtitle:
-  - Task management: `10 tasks today`, `1 task for this day`, `no tasks planned`, `no tasks today yet`;
-  - New tasks: `plan something new`;
-  - Calendar: `pick any day`;
-  - Streak: `35 days streak`, `1 day streak`, `no streak yet · start today`, `counting your days…`.
-- Horizontally swipeable to reach all four tabs; auto-scrolls to the active one.
-
-### Persistence
-
-- Every action hits the real backend: new tasks, completions / un-completions from the timer or row taps, and they all survive an app reload. The streak is never stored on its own — it is recomputed from the task history on every `GET /api/streak`, so it responds immediately when you complete or un-complete tasks.
-- Fonts: Inter (400/500/600/700) is bundled via `@expo-google-fonts/inter` and loaded with `expo-font`. The flames are vector SVG (`react-native-svg`), so they stay crisp on every screen density.
-
----
-
-## 6. Backend API
-
-Base URL: `http://localhost:4000` (or `http://192.168.1.85:4000` from the phone). JSON in/out. CORS is open for the Expo dev origins.
-
-| Method | Path | Description |
-| --- | --- | --- |
-| `GET` | `/` | API name, status, today's date and endpoint list |
-| `GET` | `/api/health` | `{ ok, today, time }` |
-| `GET` | `/api/tasks?date=YYYY-MM-DD` | `{ date, tasks, summary }` for one day |
-| `GET` | `/api/tasks?from=&to=` | `{ from, to, tasks }` for a date range (Calendar) |
-| `GET` | `/api/tasks` | All tasks + summary |
-| `POST` | `/api/tasks` | Create — body `{ title, durationMin, date, important? }` → `201 { task }` |
-| `GET` | `/api/tasks/:id` | One task → `{ task }` |
-| `PATCH` | `/api/tasks/:id` | Update any of `title`, `durationMin`, `important`, `completed`, `date` → `{ task }` |
-| `DELETE` | `/api/tasks/:id` | Delete → `204` |
-| `GET` | `/api/streak` | `{ today, currentStreak, bestStreak, days }` — one `days` entry per calendar day from the first tracked day through today |
-| `POST` | `/api/dev/reset` | Restore the demo data (disabled when `NODE_ENV=production`) |
+| Method | Path | Auth | What it does |
+| --- | --- | --- | --- |
+| `GET` | `/api/tasks?date=YYYY-MM-DD` | scope | Tasks for one day (materializes any repeating plans landing on that day) + `summary` |
+| `GET` | `/api/tasks?from=&to=` | scope | Tasks in a date range (used by Calendar; materializes repeating copies in range) |
+| `GET` | `/api/tasks` | scope | All tasks (materializes repeating copies through today) + `summary` |
+| `POST` | `/api/tasks` | scope | Body `{ title, durationMin, date, important?, recurrence? }` → `201 { task, series? }`. `recurrence` is one of `none` (default), `daily`, `weekly`, `monthly`, `yearly` |
+| `GET` | `/api/tasks/:id` | scope | `{ task }` or `404` |
+| `PATCH` | `/api/tasks/:id` | scope | Update any of `title`, `durationMin`, `important`, `completed`, `date` → `{ task }`. Recurring copies cannot be moved to another date and `recurrence` cannot be changed (`400`) |
+| `DELETE` | `/api/tasks/:id` | scope | Deletes that single day's copy → `204` |
+| `GET` | `/api/series` | scope | Repeating plans with `plannedCount` and `completedCount` |
+| `DELETE` | `/api/series/:id` | scope | Stops the plan and deletes **all** of its task copies, including completed ones → `204` |
+| `GET` | `/api/streak` | scope | `{ today, currentStreak, bestStreak, days }`; empty account → `{ today, currentStreak: 0, bestStreak: 0, days: [] }` |
+| `GET` | `/api/health` | none | `{ ok: true, today, time }` |
+| `POST` | `/api/dev/reset` | none, disabled in production | `{}` restores the tutorial data; `{ "all": true }` also wipes every account + session (tests/demo cleanup) |
 
 **Task shape**
 
 ```json
 {
-  "id": "uuid",
-  "title": "Complete project report",
-  "durationMin": 50,
-  "important": true,
+  "id": "9c1d…",
+  "title": "Morning walk",
+  "durationMin": 20,
+  "important": false,
   "completed": false,
   "completedAt": null,
-  "date": "2026-12-25",
-  "createdAt": "2026-12-25T10:00:00.000Z"
+  "date": "2026-12-26",
+  "createdAt": "2026-12-26T08:00:00.000Z",
+  "recurrence": "daily",
+  "seriesId": "ser_4f2a…"
 }
 ```
 
-**Streak response shape** (`days` has one entry per calendar day, oldest first; future dates are omitted)
+One-off tasks have `"recurrence": "none"` and `"seriesId": null`. A repeating plan looks like:
 
 ```json
 {
-  "today": "2026-12-25",
-  "currentStreak": 35,
-  "bestStreak": 35,
-  "days": [
-    { "date": "2026-11-06", "status": "done", "total": 4, "completed": 4, "percent": 100 },
-    { "date": "2026-11-07", "status": "missed", "total": 3, "completed": 0, "percent": 0 },
-    { "date": "2026-11-08", "status": "done", "total": 5, "completed": 5, "percent": 100 },
-    { "date": "2026-11-09", "status": "partial", "total": 4, "completed": 2, "percent": 50 },
-    "… one entry per calendar day …",
-    { "date": "2026-12-25", "status": "partial", "total": 10, "completed": 7, "percent": 70 }
-  ]
+  "id": "ser_4f2a…",
+  "title": "Morning walk",
+  "durationMin": 20,
+  "important": false,
+  "recurrence": "daily",
+  "startDate": "2026-12-26",
+  "createdAt": "2026-12-26T08:00:00.000Z",
+  "plannedCount": 4,
+  "completedCount": 2
 }
 ```
 
-- `status`: `done` (all tasks finished), `partial` (some finished — or today while still open), `missed` (past day, tasks planned, none finished), `none` (rest day).
-- `percent` is `Math.round(completed / total × 100)` (`0` when nothing was planned).
-- `currentStreak` counts consecutive counting days (`completed > 0`) going back from today — or from yesterday when nothing is done today yet — skipping `none` days and stopping at a `missed` day. `bestStreak` is the longest such run in the tracked history.
+(`plannedCount` / `completedCount` are added by `GET /api/series`.)
 
-Validation: `title` required, 1–140 chars; `durationMin` whole number 1–600; `date` must be a real `YYYY-MM-DD`; `important` / `completed` booleans. Errors return `{ "error": "message", "details": [...] }` with status `400`; missing task `404`.
+**Summary shape** (tasks responses): `{ total, completed, remaining, percent, minutesPlanned, minutesCompleted }` with `percent = total === 0 ? 0 : Math.round(completed / total * 100)`.
 
-**Examples**
+**Streak day shape:** `{ date, status, total, completed, percent }` for every calendar day from the account's earliest task through today (future dates and other users' tasks excluded). `status` is `done` (all tasks finished), `partial` (some finished — or today while still open), `missed` (past day with tasks planned and none finished), or `none` (rest day). The `days` array is empty for a fresh/reset account.
+
+**Validation:** `title` required, 1–140 characters after trimming/collapsing spaces; `durationMin` whole number 1–600; `date` a real `YYYY-MM-DD`; `important` / `completed` booleans; `recurrence` one of `none, daily, weekly, monthly, yearly`; `from <= to`. Errors: `400 { error, details? }`; missing records: `404`; bad JSON body: `400`; body over 100 kB: `413`.
+
+### Examples (PowerShell)
 
 ```powershell
-# Health
+# Health + tutorial data (no token = tutorial scope)
 Invoke-RestMethod http://localhost:4000/api/health
-
-# Create a task for today
-Invoke-RestMethod -Method Post http://localhost:4000/api/tasks `
-  -ContentType 'application/json' `
-  -Body '{"title":"Plan weekend hike","durationMin":75,"important":true,"date":"2026-12-25"}'
-
-# Complete it
-Invoke-RestMethod -Method Patch http://localhost:4000/api/tasks/<id> `
-  -ContentType 'application/json' -Body '{"completed":true}'
-
-# Read the streak calendar computed from the task history
 Invoke-RestMethod http://localhost:4000/api/streak
 
-# Restore demo data
-Invoke-RestMethod -Method Post http://localhost:4000/api/dev/reset `
+# Quick-start sign-in (development) -> get a token
+$session = Invoke-RestMethod -Method Post http://localhost:4000/api/auth/local `
+  -ContentType 'application/json' -Body '{"email":"you@gmail.com","name":"Your Name"}'
+$headers = @{ Authorization = "Bearer $($session.token)" }
+
+# Confirm the new account is empty
+Invoke-RestMethod http://localhost:4000/api/account/overview -Headers $headers
+
+# Create a daily repeating task starting today
+$today = Get-Date -Format 'yyyy-MM-dd'
+$body = @{ title = 'Morning walk'; durationMin = 20; date = $today; recurrence = 'daily' } | ConvertTo-Json
+$created = Invoke-RestMethod -Method Post http://localhost:4000/api/tasks -Headers $headers `
+  -ContentType 'application/json' -Body $body
+$created.task.id   # complete today's copy:
+Invoke-RestMethod -Method Patch "http://localhost:4000/api/tasks/$($created.task.id)" -Headers $headers `
+  -ContentType 'application/json' -Body '{"completed":true}'
+
+# Check the account's repeating plans and 1-day streak
+Invoke-RestMethod http://localhost:4000/api/series -Headers $headers
+Invoke-RestMethod http://localhost:4000/api/streak -Headers $headers
+
+# Reset only this account to zero (still signed in)
+Invoke-RestMethod -Method Post http://localhost:4000/api/account/reset -Headers $headers `
+  -ContentType 'application/json' -Body '{}'
+
+# Sign out (revokes this token)
+Invoke-RestMethod -Method Post http://localhost:4000/api/auth/logout -Headers $headers `
   -ContentType 'application/json' -Body '{}'
 ```
 
-### Data, seeding and reset
+### Environment variables
 
-- Data is stored in **`backend/data/db.json`** (created automatically; override with `DATA_FILE=/path/to/file.json`). It holds only tasks — there is no emotions/moments data anymore. A database created by the old Moments version (`version: 1`) is replaced automatically with a fresh demo database (`version: 2`) the first time this backend starts.
-- On first start (and once per new calendar day when that day has no tasks yet) the backend seeds **10 demo tasks for "today"**:
-  - 7 completed — Morning inbox triage 20 min, Review sprint board 45 min, Team stand-up meeting 30 min, Update expense sheet 30 min, Reply to design feedback 45 min, Call Sarah about the venue 120 min, Plan tomorrow's top three 15 min;
-  - 3 pending — **Complete project report** 50 min (`very important`), **Attend meeting with client** 90 min, **Call Sarah about the new project** 120 min → **7/10 = 70%**.
-- A fresh database also gets **49 days of history** before today (`2026-11-06` → `2026-12-24` for the live demo on `2026-12-25`), built as:
-  - **39 fully completed days** (3–5 tasks each, all green);
-  - **7 partial days** (~60% of the day's tasks done, orange) at offsets 5, 12, 19, 26, 33, 40 and 46 days before today → `2026-12-20`, `12-13`, `12-06`, `11-29`, `11-22`, `11-15`, `11-09`;
-  - **3 missed days** (planned tasks, none done, red) at offsets 35, 41 and 48 days before today → `2026-11-20`, `11-14`, `11-07`.
-- The demo therefore contains **50 tracked days**: 39 green, 8 orange (7 past + today) and 3 red — **206 tasks** in total (178 completed, 28 open). Today is orange (`partial`, 7/10 = 70%); the current streak is **35 days** (`2026-11-21` → `2026-12-25`, broken earlier by the missed `2026-11-20`) and the best streak is also **35**.
-- Because the streak is derived, changing tasks changes it right away: complete one of today's pending tasks → still 35 days; complete all 10 → today turns from the orange `!` into a flame (`done`, 100%), still 35 days; un-complete every task of today → the streak is measured up to yesterday (34 days) and today stays orange.
-- `DEMO_SEED=false` starts with an empty database; `NODE_ENV=production` disables the dev reset route; `LOG_REQUESTS=false` silences request logging; `PORT` / `HOST` change the listen address (defaults `4000` / `0.0.0.0`).
-
-**Reset to the demo state**
-
-```powershell
-cd backend
-npm run reset
-```
-
-- If the backend is running, the script calls `POST /api/dev/reset` and restores the demo data immediately (no restart needed) and prints `Demo data restored on the running backend (10 tasks today, 35-day streak).`
-- If it is not running, the script deletes `backend/data/db.json`; the next `npm start` reseeds it.
-- From the repo root: `npm run reset`.
+| Variable | Where | Default | Purpose |
+| --- | --- | --- | --- |
+| `PORT` | backend | `4000` | API port |
+| `HOST` | backend | `0.0.0.0` | Listen address |
+| `DATA_FILE` | backend | `backend/data/db.json` | JSON database path |
+| `GOOGLE_CLIENT_ID` | backend | unset | Google OAuth client ID(s), comma-separated; enables `POST /api/auth/google` + `googleEnabled` |
+| `ALLOW_LOCAL_LOGIN` | backend | enabled unless `NODE_ENV=production` | Set `false` to require Google sign-in; `true` to force the local form even in production |
+| `NODE_ENV` | backend | unset | `production` disables `POST /api/dev/reset` and local quick sign-in by default |
+| `DEMO_SEED` | backend | enabled | `false` starts with an empty tutorial record |
+| `LOG_REQUESTS` | backend | enabled | `false` silences per-request logs |
+| `EXPO_PUBLIC_API_URL` | mobile | unset | Full backend URL override (tunnel/deployed API) |
+| `EXPO_PUBLIC_API_PORT` | mobile | `4000` | Backend port when auto-detecting the LAN host |
+| `EXPO_PUBLIC_GOOGLE_WEB_CLIENT_ID` / `EXPO_PUBLIC_GOOGLE_CLIENT_ID` | mobile | unset | Web OAuth client ID (falls back to the server's `googleClientId`) |
+| `EXPO_PUBLIC_GOOGLE_IOS_CLIENT_ID` / `EXPO_PUBLIC_GOOGLE_ANDROID_CLIENT_ID` | mobile | unset | Platform OAuth client IDs for development/production builds |
 
 ---
 
-## 7. Verification
+## Verification
 
-**Checked here**
+Checked on this machine on **26 Dec 2026** (Windows, Node v25.2.1, system date 2026-12-26):
 
-- `npx tsc --noEmit` in `mobile/` — clean.
-- `npx expo-doctor` — **20/20** checks passed.
-- `npx expo export --platform android` — production Android bundle builds (Hermes bytecode + all fonts/assets).
-- Expo dev server on `--lan --port 8081`: manifest at `http://192.168.1.85:8081` returns name `Task Streak`, `hostUri: 192.168.1.85:8081`, `sdkVersion: 58.0.0`; the Android bundle from the LAN `launchAsset` URL downloads successfully (6,976,255 bytes, HTTP 200).
-- Backend reachable on `http://localhost:4000` and `http://192.168.1.85:4000`; `/api/health` → `{"ok":true,…}`; `/api/streak` → `today: 2026-12-25`, `currentStreak: 35`, `bestStreak: 35`, 50 days (39 `done`, 8 `partial`, 3 `missed`), today `partial 7/10 = 70%`; `GET /api/moments` now returns `404`.
-- End-to-end UI run in Chrome (390×844) against the real backend — **32/32 checks passed**, zero console errors:
-  - Streak tab opens with the 35-day hero, `Days following your plan`, week strip (flames Mon–Thu, orange `!` for today, dashed 26/27), December grid (green / orange dots, dark selected pill on 25), selected-day strip `7 of 10 tasks done · 70%`, `personal best · 35 days`, and bottom-nav subtitle `35 days streak`;
-  - the `?` guide sheet opens with the five markers and closes via `got it`;
-  - selecting other days updates the selected-day strip (Dec 20 → `3 of 5 tasks done · 60%`; a future day → `upcoming · nothing planned yet`);
-  - month navigation: November (missed 7/14/20, partial 9/15/22/29, 1–5 before tracking) → December → January 2027 (upcoming, no dots) → back; the down arrow returns to the Task tab, and the selected-day strip opens the Task tab on that date (`3/5 completed`, `60%` on Dec 20);
-  - finishing today's 3 remaining tasks changes today to `done` / green flame / `10 of 10 tasks done · 100%` (streak stays 35); un-completing all 10 makes the hero 34 days, keeps today orange `!` (never red `×`) with `0 of 10 tasks done · 0%`, and the bottom-nav subtitle follows to `34 days streak`;
-  - `POST /api/dev/reset` restores 35 days and 7/10 tasks; after a reload the Task and Streak tabs show the demo state again.
-- Regression run of the older task / timer / new-task / calendar flows after the Streak swap — **23/23 checks passed**, zero console errors: focus timer open → complete → `8/10 completed`, `80%` → persisted in backend → un-complete; empty day state; Calendar month navigation, **today** pill, day selection; add-a-task from Calendar; a new task with custom `75 min` + important stored in the backend and shown on the right day.
-- Screenshots in `docs/screenshots/` were captured fresh from the running app (`tasks.png`, `focus-timer.png`, `new-task.png`, `calendar.png`, `streak.png`, `streak-help.png`).
-- `expo-qr.png` decodes to `exp://192.168.1.85:8081` (re-checked with `jsqr`).
-- Demo database restored to its initial state after testing (10 tasks today, 7 done; 206 tasks total; schema version 2; no moments data).
+- **Backend tests — 12/12 pass** (`cd backend && npm test`): tutorial data (10 tasks, 7 done, 70%; 35-day streak; 50 days: 39 done, 8 partial, 3 missed), auth config, local sign-in validation + empty account + 401s, one-off task/streak, daily repeats, weekly/monthly (Jan 31 → Feb 28 → Mar 31 → Apr 30) / yearly (Feb 29 → Feb 28) repeats, stopping a plan, account reset isolation, logout, tutorial reset, and Google ID-token verification with a mocked `tokeninfo` response (audience, issuer, expiry, verified email; same `sub` reuses the account).
+- **`npx tsc --noEmit`** in `mobile/` — clean (exit 0).
+- **`npx expo-doctor`** — **20/20 checks passed**.
+- **`npx expo export --platform android --output-dir .export-check`** — production Android bundle built (Hermes bytecode, ~3.4 MB JS bundle plus assets); folder removed after checking.
+- **LAN delivery** — Expo manifest at `http://192.168.1.85:8081` with `expo-platform: android` returns `name: Task Streak`, `slug: task-streak`, `scheme: taskstreak`, `hostUri: 192.168.1.85:8081`, `sdkVersion: 58.0.0`; the Android bundle URL responds `200` (**7,241,382 bytes**). Backend `/api/health` answers on both `http://localhost:4000` and `http://192.168.1.85:4000`.
+- **Browser end-to-end against the real backend** (Chrome, 390×844, zero console errors):
+  - **Accounts / tutorial / repeating tasks — 72/72 checks passed:** first launch shows the 5-slide tour over sample data; slides, back/next, sign-in from the last slide, invalid-email error, Google-email quick sign-in → welcome toast → empty account (0 tasks, 0 streak, empty Calendar/Streak, zero Account stats, no sample banner, token + tutorial flag stored); repeat chips + explanations; daily and monthly tasks saved and shown with pills; focus timer completes the daily copy → 1/2, 50%, 1-day streak, 1 repeating plan done; reload keeps session + data; reset dialog cancel keeps data; confirm reset → zero stats/tasks/streak/plans with session still valid; one-off task after reset; sign out → sample data returns, token cleared, tour not shown again; replay tour, skip, close sign-in; sign in again with the same email → same account (`created: false`, same id) with “Remember me” still there.
+  - **Task / timer / new-task / calendar regression — 23/23 checks passed:** complete from timer → 8/10, 80% → backend persisted → un-complete → 7/10; empty future day; Calendar opens on current month; next month keeps day-of-month; **today** pill; select tomorrow; add-from-Calendar prefills tomorrow; custom 75-min duration layout; new task persisted with duration 75, important, pending; appears on the chosen day.
+  - **Streak regression — 32/32 checks passed:** 35-day hero; week strip statuses (partly done Monday, flames Tue–Fri, orange `!` today, dashed Sunday); month grid done/partial/today/upcoming labels for the current date; help sheet; select another day and future day; previous month with before-tracking/missed/partial/done labels; next month; down-arrow and selected-day strip navigate to the right day (3/5, 60%); finishing all 10 today → green flame, 10/10, 100%, still 35 days; un-completing all 10 → 0/10, orange `!` not red, streak counted to yesterday (34), best 34; reset restores 35/35 and 7/10.
+- **Screenshots** in `docs/screenshots/` were all regenerated from the running app on 26 Dec 2026 (including the new tour, sign-in, empty account, daily-repeat form, repeating task list, account and reset-confirm pictures).
+- **QR** `expo-qr.png` decodes to `exp://192.168.1.85:8081`.
+- **Live state left clean:** tutorial record for 2026-12-26 (10 tasks today, 7 done, 70%; 206 tasks total; 35-day streak), **0 user accounts / 0 sessions**.
 
 **Not checked here**
 
-- There is no physical phone or Android emulator attached to this machine, so **the actual scan-and-open in Expo Go on your phone is yours to do**. The native bundle compiles and the LAN URLs respond; if your phone cannot reach the computer, see the next section.
+- **Real Google OAuth against Google servers** — no OAuth client ID exists for this repo yet, so the live popup/consent flow has not been exercised end-to-end; it is implemented via `expo-auth-session` and the backend verification is unit-tested with mocked tokeninfo. Configure it with [Enable real Google sign-in](#enable-real-google-sign-in) and test with your own client ID.
+- **Physical phone / emulator** — none attached to this machine, so the actual scan-QR-and-open in Expo Go on your phone is your step. LAN URLs and the Android bundle were verified from the computer, and the flows were exercised in the 390×844 browser preview.
+- **Public hosting / app-store package** — not deployed. The links above are LAN development links; a store/APK build needs your Expo/EAS account (and Google OAuth IDs for real sign-in).
 
 ---
 
-## 8. Troubleshooting
+## Troubleshooting
 
 | Symptom | Fix |
 | --- | --- |
-| Phone stays on "Downloading…" or can't open the URL | Phone and computer must be on the **same Wi-Fi** (not a guest network). Use the **LAN** URL `exp://<pc-ip>:8081`, not `localhost`. Restart with `cd mobile && npx expo start --lan`. |
-| App opens but shows **"Can't reach the server"** | Backend must be running and reachable from the phone. Open `http://192.168.1.85:4000/api/health` in the **phone's browser**. If it fails: allow Node.js through Windows Firewall (Private **and** Public profiles) or run `New-NetFirewallRule` as admin; make sure you're not on a network with client isolation. As a fallback set `EXPO_PUBLIC_API_URL` to a reachable URL and restart Expo. |
-| The Streak tab shows an error | It needs `GET /api/streak` on the same backend; check `http://192.168.1.85:4000/api/streak` in the phone's browser, then pull to refresh or press `try again`. |
-| It worked before, now it can't connect | Your Wi-Fi IP may have changed. Run `ipconfig` to find the new IPv4 address, restart both servers, and regenerate/open the QR for `exp://<new-ip>:8081`. |
+| Phone can't open `exp://…` / stays on “Downloading…” | Phone and computer must be on the **same Wi-Fi** (not a guest/isolated network). Use `exp://<pc-ip>:8081` (LAN), never `localhost`. Restart Expo with `cd mobile && npx expo start --lan`. Check the IP with `ipconfig`. |
+| Link/QR shows an old IP | The IP is baked into the current links and `expo-qr.png`. Use the QR/URL printed by the running `expo start --lan`, or regenerate them for the new IP. |
+| App opens but shows **“Can't reach the server”** | Start the backend (`cd backend && npm start`), then open `http://<pc-ip>:4000/api/health` in the **phone's browser**. If that fails, allow Node.js through Windows Firewall on **Private** networks (or run the firewall rule as admin). Fallback: set `EXPO_PUBLIC_API_URL` to a reachable backend and restart Expo. |
+| Google button does nothing / sign-in sheet only shows the email form | That is quick-start mode (no `GOOGLE_CLIENT_ID`). Either enter your Google email to create your account, or configure real Google sign-in — see [Enable real Google sign-in](#enable-real-google-sign-in). |
+| `redirect_uri_mismatch` or Google says the app isn't verified | Add the exact authorized redirect URI/origin from the Google error to your Web OAuth client; while the consent screen is in Testing, add your Google account as a test user. |
+| Google sign-in returns `503` | Backend has no `GOOGLE_CLIENT_ID`. Set it in the backend's environment and restart. |
+| Want to require real Google only | Set `ALLOW_LOCAL_LOGIN=false` (or `NODE_ENV=production`) on the backend, then restart. Users can no longer use the email quick form. |
 | Expo Go says the project needs a newer SDK | Update Expo Go from the store (SDK 58 required). |
-| Port 4000 already in use | `PORT=4001 npm start` in `backend/`, then start Expo with `EXPO_PUBLIC_API_PORT=4001` (or `EXPO_PUBLIC_API_URL=http://<ip>:4001`). |
-| Port 8081 already in use | Stop the other Expo/Metro process, or `npx expo start --port 8082`. |
-| I want the reference demo state back | `cd backend && npm run reset` (or `POST /api/dev/reset`). |
-| The old Moments/emotions screen is gone — is that expected? | Yes. The mood wheel, its API and its data were removed and replaced by the Streak tab; an old `version: 1` database is reseeded automatically. |
-| Node prints `Engine` / deprecation warnings on start | Harmless (seen on Node 25); the project targets Node ≥ 20. |
-| Tunnel mode (`npx expo start --tunnel`) | The app loads, but the phone can't reach a private LAN IP for the API — point `EXPO_PUBLIC_API_URL` at a public backend URL. |
+| Port 4000 already in use | `$env:PORT="4001"; npm start` in `backend/`, then start Expo with `$env:EXPO_PUBLIC_API_PORT="4001"; npx expo start --lan`. |
+| Port 8081 already in use | Stop the other Expo/Metro process or run `npx expo start --port 8082` and update the link/QR. |
+| I want the sample data reset | `cd backend && npm run reset` (or `POST /api/dev/reset` with `{}`). Add `{ "all": true }` only if you also want to delete all accounts/sessions. |
+| I reset my account — where did the sample tour go? | Reset to zero keeps you signed in with an empty account (that is the point). Sign out to see the sample tour again, or replay the tour from that signed-out Account screen. |
+| Tunnel mode (`npx expo start --tunnel`) | Bundle loads anywhere, but the phone cannot reach private `192.168.x.x` APIs — expose the backend publicly and set `EXPO_PUBLIC_API_URL`. |
+| Node prints `Engine`/deprecation warnings | Harmless on Node 25; the project targets Node ≥ 20. |
 
 ---
 
-## 9. Design notes
+## Design notes
 
-- **Task management** follows `76e5a971…jpg`: lowercase typography, warm off-white page, white cards with soft shadows, oversized percentage, 10-dot goal grid, black circular `start` buttons, floating dark bottom nav with a large active title.
-- **Streak** follows `86ae360e…jpg`: near-white page, down arrow top-left and `?` circle top-right, bold `Streak` title, Mon–Sun strip with hand-drawn SVG flames / orange `!` / red `×` / dashed numbered circles, a soft radial glow behind the hero flame with the streak count overlaid in heavy Inter outlined in white, the two-line caption, and the pale gray rounded month card (`Mo Tu We Th Fr Sa Su`, colored dots under the dates, selected day as a dark pill). The selected-day strip, `personal best` line and guide sheet are additions in the same light style.
-- **Calendar** keeps its own full month layout in the same light visual language, using the same green / orange "done / still open" dot idea as the Streak card.
-- Bottom navigation is intentionally horizontally scrollable so four tabs fit comfortably on narrow phones while still showing the big active tab + subtitle from the task reference.
-- The streaks are always computed from real tasks — no separate streak counter is stored — so the demo history, live task edits and the reset button can never drift apart.
+- **Task management** follows the light editorial reference: lowercase typography, warm off-white page, white cards with soft shadows, oversized percentage, 10-dot goal grid, black circular `start` buttons, floating dark bottom nav. The green **sample tour data** banner is the one addition in tutorial mode; it disappears for signed-in accounts.
+- **Streak** follows the hand-drawn flame reference: near-white page, down arrow and `?` circle, bold `Streak` title, Mon–Sun strip with SVG flames / orange `!` / red `×` / dashed circles, glow behind the hero count, pale gray rounded month card with status dots and a dark selected pill. Selected-day strip, personal best and guide sheet are additions in the same style.
+- **Tutorial, sign-in, account and confirm dialogs** reuse the same rounded cards, Inter type and green/ink accent palette so the new account system feels native to the original two references rather than bolted on.
+- **Recurring plans never drift:** streaks and repeating copies are derived/materialized from real tasks, and account reset deletes data rather than keeping counters, so re-login, reset and day changes always leave consistent numbers.

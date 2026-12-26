@@ -11,6 +11,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { AppText } from '@/components/AppText';
 import { useApp } from '@/context/AppContext';
+import { useAuth } from '@/context/AuthContext';
 import { colors, strongShadow } from '@/theme';
 import { hapticSelect } from '@/utils/haptics';
 
@@ -19,6 +20,7 @@ const TAB_TITLES: Record<string, string> = {
   'new-task': 'New tasks',
   calendar: 'Calendar',
   streak: 'Streak',
+  account: 'Account',
 };
 
 /**
@@ -28,6 +30,7 @@ const TAB_TITLES: Record<string, string> = {
 export function BottomNav({ state, navigateToTab }: BottomTabBarProps) {
   const insets = useSafeAreaInsets();
   const { taskDaySummary, streakCurrent } = useApp();
+  const { user } = useAuth();
   const scrollRef = useRef<React.ComponentRef<typeof ScrollView>>(null);
   const layoutsRef = useRef<Record<string, { x: number; width: number }>>({});
 
@@ -48,6 +51,11 @@ export function BottomNav({ state, navigateToTab }: BottomTabBarProps) {
       if (streakCurrent === null) return 'counting your days…';
       if (streakCurrent === 0) return 'no streak yet · start today';
       return streakCurrent === 1 ? '1 day streak' : `${streakCurrent} days streak`;
+    }
+    if (name === 'account') {
+      if (!user) return 'sample tour · sign in';
+      const firstName = user.name.trim().split(/\s+/)[0].toLowerCase();
+      return firstName ? `${firstName}'s plan` : 'your account';
     }
     return '';
   };

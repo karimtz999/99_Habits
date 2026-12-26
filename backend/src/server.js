@@ -31,7 +31,9 @@ const server = app.listen(PORT, HOST, () => {
   }
 
   console.log(`  Data:     ${dbFile}`);
-  console.log(`  Demo seed: ${isDemoSeedEnabled() ? 'enabled (demo tasks for today + 49-day streak history)' : 'disabled'}`);
+  console.log('  Auth:     local sign-in ' + (process.env.NODE_ENV !== 'production' && process.env.ALLOW_LOCAL_LOGIN !== 'false' ? 'enabled' : 'disabled') + ' · Google ' + (process.env.GOOGLE_CLIENT_ID ? 'configured' : 'not configured (set GOOGLE_CLIENT_ID)'));
+  console.log(`  Demo seed: ${isDemoSeedEnabled() ? 'enabled (tutorial data only: 10 sample tasks today + 49-day streak history)' : 'disabled'}`);
+  console.log('  Accounts: each signed-in user starts with zero tasks.');
   console.log('');
 });
 

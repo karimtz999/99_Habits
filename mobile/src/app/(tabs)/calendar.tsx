@@ -13,6 +13,7 @@ import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context'
 
 import { fetchTasksInRange, getErrorMessage } from '@/api/client';
 import { AppText } from '@/components/AppText';
+import { DemoBanner } from '@/components/DemoBanner';
 import { useApp } from '@/context/AppContext';
 import { colors, softShadow } from '@/theme';
 import {
@@ -178,7 +179,7 @@ export default function CalendarScreen() {
     selectedTaskTotal === 0 ? 0 : Math.round((selectedMarker.completed / selectedTaskTotal) * 100);
 
   return (
-    <SafeAreaView style={styles.safe} edges={['top']}>
+    <SafeAreaView style={styles.safe} edges={['top']} testID="calendar-screen">
       <ScrollView
         style={styles.scroll}
         contentContainerStyle={[styles.content, { paddingBottom: 128 + insets.bottom }]}
@@ -215,6 +216,8 @@ export default function CalendarScreen() {
             </AppText>
           </Pressable>
         </View>
+
+        <DemoBanner style={styles.demoBanner} />
 
         <View style={styles.monthCard}>
           <View style={styles.monthHeader}>
@@ -473,6 +476,9 @@ const styles = StyleSheet.create({
   },
   pressed: {
     opacity: 0.7,
+  },
+  demoBanner: {
+    marginTop: 14,
   },
   monthCard: {
     backgroundColor: colors.surface,

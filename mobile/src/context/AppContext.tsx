@@ -33,6 +33,10 @@ type AppContextValue = {
   /** Powers the Streak tab subtitle ("35 days streak"). */
   streakCurrent: number | null;
   setStreakCurrent: (current: number | null) => void;
+  /** Global sign-in bottom sheet (opened from the tutorial, banner or Account tab). */
+  signInVisible: boolean;
+  openSignIn: () => void;
+  closeSignIn: () => void;
   showToast: (message: string) => void;
 };
 
@@ -53,6 +57,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
   const [dataVersion, setDataVersion] = useState(0);
   const [taskDaySummary, setTaskDaySummary] = useState<TaskDaySummary>(null);
   const [streakCurrent, setStreakCurrent] = useState<number | null>(null);
+  const [signInVisible, setSignInVisible] = useState(false);
   const [toast, setToast] = useState<ToastState>(null);
   const toastTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
@@ -77,6 +82,9 @@ export function AppProvider({ children }: { children: ReactNode }) {
     toastTimer.current = setTimeout(() => setToast(null), 2400);
   }, []);
 
+  const openSignIn = useCallback(() => setSignInVisible(true), []);
+  const closeSignIn = useCallback(() => setSignInVisible(false), []);
+
   const value = useMemo<AppContextValue>(
     () => ({
       selectedDate,
@@ -87,6 +95,9 @@ export function AppProvider({ children }: { children: ReactNode }) {
       setTaskDaySummary,
       streakCurrent,
       setStreakCurrent,
+      signInVisible,
+      openSignIn,
+      closeSignIn,
       showToast,
     }),
     [
@@ -96,6 +107,9 @@ export function AppProvider({ children }: { children: ReactNode }) {
       bumpDataVersion,
       taskDaySummary,
       streakCurrent,
+      signInVisible,
+      openSignIn,
+      closeSignIn,
       showToast,
     ],
   );

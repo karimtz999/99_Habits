@@ -19,6 +19,7 @@ import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context'
 
 import { API_BASE_URL, getErrorMessage } from '@/api/client';
 import { AppText } from '@/components/AppText';
+import { DemoBanner } from '@/components/DemoBanner';
 import { GoalCard } from '@/components/GoalCard';
 import { TaskRow } from '@/components/TaskRow';
 import { TaskSkeleton } from '@/components/TaskSkeleton';
@@ -137,7 +138,7 @@ export default function TaskManagementScreen() {
   const monthLabel = monthLong(selectedDate);
 
   return (
-    <SafeAreaView style={styles.safe} edges={['top']}>
+    <SafeAreaView style={styles.safe} edges={['top']} testID="tasks-screen">
       <ScrollView
         style={styles.scroll}
         contentContainerStyle={[
@@ -155,6 +156,8 @@ export default function TaskManagementScreen() {
           />
         }
       >
+        <DemoBanner style={styles.demoBanner} />
+
         <View style={styles.header}>
           <Pressable
             accessibilityRole="button"
@@ -341,6 +344,11 @@ const styles = StyleSheet.create({
   },
   content: {
     paddingTop: 4,
+  },
+  demoBanner: {
+    marginHorizontal: 20,
+    marginTop: 6,
+    marginBottom: 4,
   },
   header: {
     height: 46,

@@ -87,6 +87,8 @@ export function buildDemoTasks(date, now = new Date()) {
       : null,
     date,
     createdAt: new Date(firstCreatedAt + index * ONE_MINUTE).toISOString(),
+    recurrence: 'none',
+    seriesId: null,
   }));
 }
 
@@ -161,6 +163,8 @@ export function buildDemoHistory(today) {
         completedAt: completed ? completedAt.toISOString() : null,
         date,
         createdAt: createdAt.toISOString(),
+        recurrence: 'none',
+        seriesId: null,
       });
     }
   }

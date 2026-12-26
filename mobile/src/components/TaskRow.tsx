@@ -5,6 +5,7 @@ import { Ionicons, MaterialCommunityIcons } from '@expo/vector-icons';
 import { AppText } from '@/components/AppText';
 import { colors } from '@/theme';
 import type { Task } from '@/types';
+import { recurrenceLabel } from '@/utils/recurrence';
 
 type TaskRowProps = {
   task: Task;
@@ -54,6 +55,15 @@ export const TaskRow = React.memo(function TaskRow({ task, onStart, onToggle }: 
               {task.durationMin} min
             </AppText>
           </View>
+
+          {task.recurrence !== 'none' ? (
+            <View style={[styles.pill, styles.repeatPill]}>
+              <Ionicons name="repeat" size={13} color="#0B5A43" />
+              <AppText weight="medium" style={[styles.pillText, styles.repeatText]}>
+                {recurrenceLabel(task.recurrence)}
+              </AppText>
+            </View>
+          ) : null}
         </View>
 
         <AppText
@@ -134,6 +144,13 @@ const styles = StyleSheet.create({
   },
   durationText: {
     color: '#2C2C30',
+  },
+  repeatPill: {
+    backgroundColor: '#DDF2E8',
+    paddingLeft: 9,
+  },
+  repeatText: {
+    color: '#0B5A43',
   },
   donePill: {
     backgroundColor: colors.greenSoft,

@@ -9,11 +9,12 @@ const TABS = [
   { name: 'new-task', title: 'New tasks' },
   { name: 'calendar', title: 'Calendar' },
   { name: 'streak', title: 'Streak' },
+  { name: 'account', title: 'Account' },
 ] as const;
 
 /**
- * The four tabs share one custom, floating dark bottom bar.
- * File order sets the initial tab: Task management first, Streak last.
+ * The five tabs share one custom, floating dark bottom bar.
+ * File order sets the initial tab: Task management first, Account last.
  */
 export default function TabsLayout() {
   return (

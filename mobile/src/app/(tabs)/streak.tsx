@@ -14,6 +14,7 @@ import Svg, { Circle } from 'react-native-svg';
 
 import { fetchStreak, getErrorMessage } from '@/api/client';
 import { AppText } from '@/components/AppText';
+import { DemoBanner } from '@/components/DemoBanner';
 import { Flame, StreakFlame } from '@/components/Flame';
 import { StreakHelpSheet } from '@/components/StreakHelpSheet';
 import {
@@ -292,7 +293,7 @@ export default function StreakScreen() {
         } done · ${selectedDay.percent}%`;
 
   return (
-    <SafeAreaView style={styles.safe} edges={['top']}>
+    <SafeAreaView style={styles.safe} edges={['top']} testID="streak-screen">
       <ScrollView
         style={styles.scroll}
         contentContainerStyle={[styles.content, { paddingBottom: 128 + insets.bottom }]}
@@ -334,6 +335,8 @@ export default function StreakScreen() {
         <AppText weight="bold" style={styles.title} allowFontScaling={false}>
           Streak
         </AppText>
+
+        <DemoBanner style={styles.demoBanner} />
 
         {!summary && loading ? (
           <View style={styles.loadingBox}>
@@ -594,6 +597,9 @@ const styles = StyleSheet.create({
     marginTop: 2,
     marginBottom: 16,
     paddingHorizontal: 2,
+  },
+  demoBanner: {
+    marginBottom: 14,
   },
   loadingBox: {
     paddingVertical: 90,

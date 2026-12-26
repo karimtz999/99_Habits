@@ -16,8 +16,15 @@ import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context'
 
 import { createTask, getErrorMessage } from '@/api/client';
 import { AppText } from '@/components/AppText';
+import { DemoBanner } from '@/components/DemoBanner';
 import { useApp } from '@/context/AppContext';
 import { colors, softShadow } from '@/theme';
+import type { Recurrence } from '@/types';
+import {
+  RECURRENCE_OPTIONS,
+  describeRecurrence,
+  recurrenceLabel,
+} from '@/utils/recurrence';
 import {
   addDays,
   daysFromToday,
@@ -56,6 +63,7 @@ export default function NewTaskScreen() {
   const [customDuration, setCustomDuration] = useState('');
   const [customFocused, setCustomFocused] = useState(false);
   const [important, setImportant] = useState(false);
+  const [recurrence, setRecurrence] = useState<Recurrence>('none');
   const [date, setDate] = useState(selectedDate);
   const [submitting, setSubmitting] = useState(false);
   const [formError, setFormError] = useState<string | null>(null);
@@ -110,6 +118,12 @@ export default function NewTaskScreen() {
     setImportant((value) => !value);
   };
 
+  const selectRecurrence = (value: Recurrence) => {
+    hapticSelect();
+    setRecurrence(value);
+    clearError();
+  };
+
   const shiftDay = (delta: -1 | 1) => {
     hapticSelect();
     const next = addDays(date, delta);
@@ -159,12 +173,17 @@ export default function NewTaskScreen() {
         durationMin: duration,
         important,
         date,
+        recurrence,
       });
 
       hapticSuccess();
       bumpDataVersion();
       setSelectedDate(date);
-      showToast('Task added to your day');
+      showToast(
+        recurrence === 'none'
+          ? 'Task added to your day'
+          : `Repeating plan saved — ${recurrenceLabel(recurrence)}`,
+      );
 
       // Reset the form for the next task and show the day it was saved to.
       setTitle('');
@@ -172,6 +191,7 @@ export default function NewTaskScreen() {
       setCustomDuration('');
       setCustomFocused(false);
       setImportant(false);
+      setRecurrence('none');
       setDate(date);
 
       router.navigate('/');
@@ -196,7 +216,7 @@ export default function NewTaskScreen() {
   const canSubmit = title.trim().length > 0 && !submitting;
 
   return (
-    <SafeAreaView style={styles.safe} edges={['top']}>
+    <SafeAreaView style={styles.safe} edges={['top']} testID="new-task-screen">
       <KeyboardAvoidingView
         style={styles.flex}
         behavior={Platform.OS === 'ios' ? 'padding' : undefined}
@@ -221,6 +241,8 @@ export default function NewTaskScreen() {
               A clear plan beats a busy mind. What are we making room for?
             </AppText>
           </View>
+
+          <DemoBanner style={styles.demoBanner} />
 
           <View style={styles.card}>
             {/* Task name */}
@@ -350,10 +372,49 @@ export default function NewTaskScreen() {
               </View>
             </View>
 
+            {/* Repeat */}
+            <View style={styles.field}>
+              <AppText weight="semibold" style={styles.label}>
+                repeat?
+              </AppText>
+              <View style={styles.chipsWrap}>
+                {RECURRENCE_OPTIONS.map((option) => {
+                  const active = recurrence === option.value;
+                  return (
+                    <Pressable
+                      key={option.value}
+                      accessibilityRole="button"
+                      accessibilityState={{ selected: active }}
+                      accessibilityLabel={`Repeat ${option.chip}`}
+                      onPress={() => selectRecurrence(option.value)}
+                      style={({ pressed }) => [
+                        styles.chip,
+                        active && styles.chipActive,
+                        pressed && styles.chipPressed,
+                      ]}
+                    >
+                      <AppText
+                        weight="medium"
+                        style={[styles.chipText, active && styles.chipTextActive]}
+                      >
+                        {option.chip}
+                      </AppText>
+                    </Pressable>
+                  );
+                })}
+              </View>
+              <View style={styles.repeatNote}>
+                <Ionicons name="repeat" size={15} color={colors.green} />
+                <AppText style={styles.repeatNoteText}>
+                  {describeRecurrence(recurrence, date)}
+                </AppText>
+              </View>
+            </View>
+
             {/* Day */}
             <View style={[styles.field, styles.lastField]}>
               <AppText weight="semibold" style={styles.label}>
-                which day?
+                {recurrence === 'none' ? 'which day?' : 'start day'}
               </AppText>
               <View style={styles.dayStepper}>
                 <Pressable
@@ -423,7 +484,9 @@ export default function NewTaskScreen() {
           </View>
 
           <AppText style={styles.footnote}>
-            Saved to {diff === 0 ? 'today' : diff === 1 ? 'tomorrow' : daySecondary} · {activeDuration ?? '—'} min
+            {recurrence === 'none' ? 'Saved to' : 'Starts'}{' '}
+            {diff === 0 ? 'today' : diff === 1 ? 'tomorrow' : daySecondary} · {activeDuration ?? '—'} min ·{' '}
+            {recurrence === 'none' ? 'once' : `repeats ${recurrenceLabel(recurrence)}`}
           </AppText>
         </ScrollView>
       </KeyboardAvoidingView>
@@ -446,6 +509,9 @@ const styles = StyleSheet.create({
   header: {
     marginBottom: 20,
     paddingHorizontal: 4,
+  },
+  demoBanner: {
+    marginBottom: 16,
   },
   eyebrow: {
     fontSize: 12.5,
@@ -566,6 +632,22 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
+  },
+  repeatNote: {
+    flexDirection: 'row',
+    alignItems: 'flex-start',
+    gap: 7,
+    backgroundColor: '#DDF2E8',
+    borderRadius: 14,
+    paddingHorizontal: 12,
+    paddingVertical: 10,
+    marginTop: 11,
+  },
+  repeatNoteText: {
+    flex: 1,
+    fontSize: 12.5,
+    lineHeight: 17.5,
+    color: '#195744',
   },
   importantToggle: {
     height: 44,

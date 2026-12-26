@@ -11,8 +11,44 @@ import {
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { View } from 'react-native';
 
+import { SignInSheet } from '@/components/SignInSheet';
+import { TutorialModal } from '@/components/TutorialModal';
 import { AppProvider } from '@/context/AppContext';
+import { AuthProvider, useAuth } from '@/context/AuthContext';
 import { colors } from '@/theme';
+
+/**
+ * Waits for the saved session restore before mounting the tabs, so a signed-in
+ * account never briefly fetches the sample data with an empty token.
+ */
+function AppShell() {
+  const { ready } = useAuth();
+
+  return (
+    <>
+      <StatusBar style="dark" animated />
+      {ready ? (
+        <>
+          <Stack
+            screenOptions={{
+              headerShown: false,
+              contentStyle: { backgroundColor: colors.bg },
+              animation: 'fade',
+            }}
+          >
+            <Stack.Screen name="(tabs)" />
+          </Stack>
+          {/* Both sheets live above the tabs: the tour asks for sign-in, and the
+              sign-in sheet can be opened from the tour, the banner or Account. */}
+          <SignInSheet />
+          <TutorialModal />
+        </>
+      ) : (
+        <View style={{ flex: 1, backgroundColor: colors.bg }} />
+      )}
+    </>
+  );
+}
 
 export default function RootLayout() {
   const [fontsLoaded, fontError] = useFonts({
@@ -31,16 +67,9 @@ export default function RootLayout() {
   return (
     <SafeAreaProvider>
       <AppProvider>
-        <StatusBar style="dark" animated />
-        <Stack
-          screenOptions={{
-            headerShown: false,
-            contentStyle: { backgroundColor: colors.bg },
-            animation: 'fade',
-          }}
-        >
-          <Stack.Screen name="(tabs)" />
-        </Stack>
+        <AuthProvider>
+          <AppShell />
+        </AuthProvider>
       </AppProvider>
     </SafeAreaProvider>
   );

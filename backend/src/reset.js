@@ -23,7 +23,7 @@ async function tryLiveReset() {
     if (!response.ok) return false;
     const payload = await response.json();
     const streak = payload.streak ? `${payload.streak.currentStreak}-day streak` : 'demo data';
-    console.log(`Demo data restored on the running backend (10 tasks today, ${streak}).`);
+    console.log(`Tutorial data restored on the running backend (10 sample tasks today, ${streak}).`);
     return true;
   } catch {
     return false;

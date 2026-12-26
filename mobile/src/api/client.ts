@@ -2,7 +2,12 @@ import Constants from 'expo-constants';
 import { Platform } from 'react-native';
 
 import type {
+  AccountOverview,
+  AuthConfig,
+  AuthSessionResponse,
+  AuthUser,
   CreateTaskInput,
+  SeriesWithCounts,
   StreakSummary,
   Task,
   TaskSummary,
@@ -75,6 +80,17 @@ function resolveApiBaseUrl(): string {
 
 export const API_BASE_URL = resolveApiBaseUrl();
 
+/** The signed-in session token (null while exploring the tutorial data). */
+let authToken: string | null = null;
+
+export function setAuthToken(token: string | null) {
+  authToken = token;
+}
+
+export function getAuthToken(): string | null {
+  return authToken;
+}
+
 export class ApiError extends Error {
   status: number;
 
@@ -106,6 +122,7 @@ async function request<T>(path: string, options: RequestOptions = {}): Promise<T
       headers: {
         Accept: 'application/json',
         ...(hasBody ? { 'Content-Type': 'application/json' } : {}),
+        ...(authToken ? { Authorization: `Bearer ${authToken}` } : {}),
       },
       body: hasBody ? JSON.stringify(options.body) : undefined,
       signal: controller.signal,
@@ -157,6 +174,49 @@ async function request<T>(path: string, options: RequestOptions = {}): Promise<T
 }
 
 // ---------------------------------------------------------------------------
+// Account + auth
+// ---------------------------------------------------------------------------
+
+export function fetchAuthConfig(): Promise<AuthConfig> {
+  return request<AuthConfig>('/api/auth/config');
+}
+
+export function signInWithGoogleIdToken(idToken: string): Promise<AuthSessionResponse> {
+  return request<AuthSessionResponse>('/api/auth/google', {
+    method: 'POST',
+    body: { idToken },
+  });
+}
+
+export function signInLocalAccount(input: { email: string; name?: string }): Promise<AuthSessionResponse> {
+  return request<AuthSessionResponse>('/api/auth/local', {
+    method: 'POST',
+    body: input,
+  });
+}
+
+export async function fetchMe(): Promise<AuthUser> {
+  const response = await request<{ user: AuthUser }>('/api/auth/me');
+  return response.user;
+}
+
+export function logoutAccount(): Promise<{ ok: boolean }> {
+  return request<{ ok: boolean }>('/api/auth/logout', { method: 'POST', body: {} });
+}
+
+export function fetchAccountOverview(): Promise<AccountOverview> {
+  return request<AccountOverview>('/api/account/overview');
+}
+
+export async function resetMyAccount(): Promise<AccountOverview> {
+  const response = await request<{ ok: boolean; overview: AccountOverview }>('/api/account/reset', {
+    method: 'POST',
+    body: {},
+  });
+  return response.overview;
+}
+
+// ---------------------------------------------------------------------------
 // Tasks
 // ---------------------------------------------------------------------------
 
@@ -177,24 +237,35 @@ export async function fetchTasksInRange(from: string, to: string): Promise<Task[
   return response.tasks;
 }
 
-export async function createTask(input: CreateTaskInput): Promise<Task> {
-  const response = await request<{ task: Task }>('/api/tasks', {
+export function createTask(input: CreateTaskInput): Promise<Task> {
+  return request<{ task: Task }>('/api/tasks', {
     method: 'POST',
     body: input,
-  });
-  return response.task;
+  }).then((response) => response.task);
 }
 
-export async function updateTask(id: string, patch: UpdateTaskInput): Promise<Task> {
-  const response = await request<{ task: Task }>(`/api/tasks/${encodeURIComponent(id)}`, {
+export function updateTask(id: string, patch: UpdateTaskInput): Promise<Task> {
+  return request<{ task: Task }>(`/api/tasks/${encodeURIComponent(id)}`, {
     method: 'PATCH',
     body: patch,
-  });
-  return response.task;
+  }).then((response) => response.task);
 }
 
 export async function deleteTask(id: string): Promise<void> {
   await request<undefined>(`/api/tasks/${encodeURIComponent(id)}`, { method: 'DELETE' });
+}
+
+// ---------------------------------------------------------------------------
+// Repeating plans
+// ---------------------------------------------------------------------------
+
+export async function fetchSeries(): Promise<SeriesWithCounts[]> {
+  const response = await request<{ series: SeriesWithCounts[] }>('/api/series');
+  return response.series;
+}
+
+export async function deleteSeriesById(id: string): Promise<void> {
+  await request<undefined>(`/api/series/${encodeURIComponent(id)}`, { method: 'DELETE' });
 }
 
 // ---------------------------------------------------------------------------
